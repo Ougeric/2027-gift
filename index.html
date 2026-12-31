@@ -2,11 +2,2000 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2026 · 我们的星光观测报告</title>
-  <meta http-equiv="refresh" content="0; url=./2026.html" />
-  <style>body{background:#050814;margin:0;}</style>
-  <script>window.location.replace('./2026.html');</script>
+  <meta name="description" content="把 2026 的每一次碰杯、远行与大笑连成星轨 · 2027 跨年限定典藏版" />
+  <meta name="theme-color" content="#050814" />
+  <meta property="og:title" content="2026 · 我们的星光观测报告" />
+  <meta property="og:description" content="点亮 2026，奔赴 2027 · 2027 跨年限定典藏版" />
+  <meta property="og:image" content="./images/twinkle-hero.png" />
+
+  <!-- 全本地化 Tailwind CSS（国内微信无代理秒开，零外链依赖） -->
+  <script src="./assets/tailwindcss.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmic: {
+              950: '#050814',
+              900: '#070B19',
+              800: '#111834',
+              700: '#1B254B',
+            },
+            champagne: {
+              200: '#FBE8C2',
+              300: '#F6D28B',
+              400: '#E8B86D',
+              500: '#C8964B',
+            },
+            roseamber: '#E8A87C',
+            parchment: {
+              50: '#FCF9F2',
+              100: '#F6EFE2',
+              200: '#EAE0CE',
+            }
+          },
+          fontFamily: {
+            serif: ['"Songti SC"', '"Noto Serif SC"', '"STSong"', '"SimSun"', 'Georgia', 'serif'],
+            sans: ['"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            display: ['"Didot"', '"Bodoni MT"', '"Baskerville"', '"Songti SC"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       基础全局样式与视觉系统
+       ========================================================= */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #050814;
+    }
+
+    body {
+      background-color: #050814;
+      color: #F6EFE2;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* 画册底色与边框，宽屏布局见 responsive.css */
+    .editorial-shell {
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 0 100px rgba(0, 0, 0, 0.85);
+      border-left: 1px solid rgba(246, 210, 139, 0.08);
+      border-right: 1px solid rgba(246, 210, 139, 0.08);
+      overflow-x: hidden;
+    }
+
+    /* 高级毛玻璃卡片与流光金边 */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 30, 58, 0.72), rgba(10, 15, 32, 0.82));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(246, 210, 139, 0.2);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(246, 210, 139, 0.45);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(246, 210, 139, 0.12);
+    }
+
+    /* 暖金羊皮纸质感（用于长信与拍立得） */
+    .parchment-paper {
+      background-color: #FCF9F2;
+      background-image:
+        radial-gradient(rgba(200, 150, 75, 0.12) 1px, transparent 0),
+        linear-gradient(transparent 31px, rgba(200, 150, 75, 0.15) 32px);
+      background-size: 20px 20px, 100% 32px;
+      line-height: 32px;
+    }
+
+    /* 宇宙极光流动光晕 */
+    @keyframes auroraDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+      50% { transform: translate(18px, -24px) scale(1.12); opacity: 0.7; }
+    }
+    .aurora-blob {
+      animation: auroraDrift 11s ease-in-out infinite;
+    }
+
+    /* 星轨旋转 */
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-cw { animation: orbitSpin 36s linear infinite; }
+    .orbit-ccw { animation: orbitSpinReverse 52s linear infinite; }
+
+    /* 黑胶唱片质感与唱针动画 */
+    .vinyl-spin { animation: orbitSpin 6.5s linear infinite; }
+    .vinyl-paused { animation: orbitSpin 6.5s linear infinite; animation-play-state: paused; }
+    .vinyl-record {
+      background:
+        radial-gradient(circle at center,
+          #090C16 0 11%,
+          #F6D28B 11% 27%,
+          #B88435 27% 31%,
+          #141824 31% 33%,
+          #0A0D16 33% 100%),
+        repeating-radial-gradient(circle at center,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 1px,
+          transparent 3px);
+      position: relative;
+      overflow: hidden;
+    }
+    .vinyl-record::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 20deg,
+        transparent 0deg 35deg,
+        rgba(255, 245, 218, 0.28) 55deg,
+        transparent 75deg 215deg,
+        rgba(255, 245, 218, 0.2) 235deg,
+        transparent 255deg 360deg
+      );
+      pointer-events: none;
+    }
+    .vinyl-arm {
+      transform-origin: 85% 18%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-18deg);
+    }
+    .vinyl-playing .vinyl-arm {
+      transform: rotate(6deg);
+    }
+    .card-icon-badge {
+      background: linear-gradient(145deg, rgba(246, 210, 139, 0.14), rgba(17, 24, 52, 0.72));
+      border: 1px solid rgba(246, 210, 139, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    /* 星星人悬浮与眨眼动画 */
+    @keyframes twinkleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    .twinkle-float { animation: twinkleFloat 4s ease-in-out infinite; }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    .twinkle-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: eyeBlink 4.6s infinite;
+    }
+
+    @keyframes tapBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.16) rotate(-4deg); }
+      60% { transform: scale(0.94) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .bounce-now { animation: tapBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* 滚动渐入：模糊到清晰 + 上浮 */
+    .reveal {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* 3D 拍立得叠卡 */
+    .polaroid-deck {
+      perspective: 1100px;
+      position: relative;
+      height: 365px;
+      touch-action: pan-y;
+    }
+    .polaroid-card {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 90%;
+      max-width: 340px;
+      height: 348px;
+      background: #FCF9F2;
+      border-radius: 14px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(246, 210, 139, 0.35);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, filter 0.5s ease;
+      cursor: grab;
+      user-select: none;
+    }
+    .polaroid-card:active { cursor: grabbing; }
+    .polaroid-card.fly-out {
+      transform: translateX(130%) rotate(18deg) scale(0.88) !important;
+      opacity: 0 !important;
+    }
+
+    /* 隐藏滚动条 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 万圣节夜场三段渐变 */
+    .halloween-sky {
+      background: linear-gradient(180deg,
+        rgba(17, 12, 42, 0.88) 0%,
+        rgba(56, 22, 48, 0.85) 52%,
+        rgba(28, 36, 74, 0.92) 100%);
+    }
+
+    /* 3D 全息电影票根（复仇者联盟5 · 毁灭日翡翠金属风格） */
+    .holo-ticket {
+      position: relative;
+      background: linear-gradient(155deg, #06130F 0%, #0C251D 44%, #09171B 74%, #0B1124 100%);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(16, 185, 129, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+      overflow: hidden;
+    }
+    .holo-sheen {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(52, 211, 153, 0.30) 40%,
+        rgba(147, 197, 253, 0.24) 50%,
+        rgba(246, 210, 139, 0.26) 60%,
+        transparent 76%
+      );
+      mix-blend-mode: color-dodge;
+      pointer-events: none;
+      transition: transform 0.2s ease-out;
+      z-index: 20;
+    }
+    .avengers-title {
+      background: linear-gradient(180deg, #F4FFF9 0%, #BFEAD7 48%, #5F9E84 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(52, 211, 153, 0.38));
+    }
+    .marvel-box {
+      background: #E23636;
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      padding: 3px 5px 2px;
+      border-radius: 2px;
+      font-family: 'Arial Narrow', 'Impact', sans-serif;
+    }
+    .avengers-badge-chip {
+      background: rgba(6, 24, 18, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .ticket-barcode {
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(167, 243, 208, 0.7) 0px 2px,
+        transparent 2px 4px,
+        rgba(167, 243, 208, 0.45) 4px 5px,
+        transparent 5px 8px,
+        rgba(246, 210, 139, 0.6) 8px 11px,
+        transparent 11px 13px
+      );
+    }
+    .ticket-notch {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #070B19;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      z-index: 10;
+    }
+    .ticket-notch.left { left: -12px; }
+    .ticket-notch.right { right: -12px; }
+
+    /* 3D 透视信封 */
+    .envelope-stage { perspective: 1000px; }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: hidden;
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .wax-seal-btn {
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .envelope-opened .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #act-7 {
+      max-width: 43rem;
+      padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+      margin-inline: auto;
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    #act-7 :is(h2, h3, button, #finaleSky p) { text-wrap: balance; }
+    #act-7 .glass-card, #finaleSky {
+      max-width: 32rem;
+      margin-inline: auto;
+      padding: clamp(1rem, 5vw, 2rem);
+    }
+    #blindBoxResult > div { flex-wrap: wrap; gap: .5rem; }
+    #envelopeBox { display: block; width: 100%; }
+    #envelopeHint { padding-inline: .75rem; }
+    .letter-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      opacity: 0;
+      scroll-margin-top: calc(5rem + env(safe-area-inset-top));
+      transition: grid-template-rows .75s ease, opacity .5s ease;
+    }
+    .letter-drawer.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      opacity: 1;
+    }
+    .letter-inner { min-height: 0; overflow: hidden; }
+    #letterDrawer article {
+      --line: 2em;
+      font-size: clamp(1rem, 2.3vw, 1.125rem);
+      line-height: var(--line);
+      padding: 2em clamp(1rem, 5vw, 3.5rem);
+      background-image: linear-gradient(transparent calc(100% - 1px), rgba(180,130,65,.14) 100%);
+      background-size: 100% var(--line);
+      background-origin: content-box;
+      overflow-wrap: anywhere;
+    }
+    #letterDrawer:focus { outline: none; }
+    #letterDrawer p + p { margin-top: 2em; }
+    #lightboxModal {
+      z-index: 80;
+      background: rgba(5,8,20,.95);
+      padding: calc(3.5rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-left), env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom));
+      overflow: auto;
+    }
+    #lightboxModal > button {
+      top: calc(.5rem + env(safe-area-inset-top));
+      right: calc(.75rem + env(safe-area-inset-right));
+    }
+    #lightboxModal > div { max-width: 60rem; height: 100%; }
+    #lightboxImg { flex: 1; min-height: 0; max-height: none; width: auto; max-width: 100%; object-fit: contain; border: 0; }
+    #lightboxModal button { min-height: 44px; }
+    #lightboxModal > div > div { gap: clamp(.5rem, 4vw, 1.5rem); }
+    @media (max-height: 480px) {
+      #lightboxModal { padding-top: max(.5rem, env(safe-area-inset-top)); padding-inline: max(3.5rem, env(safe-area-inset-left), env(safe-area-inset-right)); padding-bottom: max(.25rem, env(safe-area-inset-bottom)); }
+      #lightboxModal > div > :is(p,div) { margin-top: .25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+
+    /* 2027 星星人盲盒摇晃动画 */
+    @keyframes boxShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.04); }
+      40% { transform: rotate(7deg) scale(1.06); }
+      60% { transform: rotate(-6deg) scale(1.04); }
+      80% { transform: rotate(5deg) scale(1.02); }
+    }
+    .shaking { animation: boxShake 0.55s ease-in-out; }
+
+    /* SSR 隐藏款流光边框 */
+    .ssr-card {
+      background: linear-gradient(135deg, rgba(45, 31, 14, 0.92), rgba(22, 26, 54, 0.95));
+      border: 1.5px solid #F6D28B;
+      box-shadow: 0 0 36px rgba(246, 210, 139, 0.35), inset 0 0 20px rgba(246, 210, 139, 0.12);
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/responsive.css?v=1227b" />
 </head>
-<body></body>
+<body class="antialiased selection:bg-champagne-300/30 selection:text-champagne-200">
+
+  <!-- =========================================================
+       全屏交互式星夜背景 Canvas（多层星空 + 流星 + 星尘拖尾）
+       ========================================================= -->
+  <canvas id="cosmosCanvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+  <!-- 全屏多层烟花 Canvas（终章燃放） -->
+  <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full z-40 pointer-events-none"></canvas>
+
+  <!-- 隐藏的真实 HTML5 循环音频元素：默认指向 ./assets/22.mp3 -->
+  <audio id="bgmAudio" loop preload="metadata"></audio>
+
+  <!-- 顶部极细星光阅读进度条 -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-white/5 z-50">
+    <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-champagne-500 via-champagne-300 to-roseamber shadow-[0_0_12px_rgba(246,210,139,0.95)] transition-all duration-150"></div>
+  </div>
+
+  <!-- =========================================================
+       顶部悬浮功能栏：右上纯旋转黑胶唱片（无文字）
+       ========================================================= -->
+  <div id="musicControls" class="fixed top-4 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-4 flex items-center justify-end z-50 pointer-events-none">
+    <button id="musicPlayBtn" aria-label="播放或暂停《二十二》" title="播放 / 暂停《二十二》" class="pointer-events-auto relative w-12 h-12 flex items-center justify-center cursor-pointer group focus:outline-none">
+      <canvas id="spectrumCanvas" width="64" height="64" class="absolute -inset-2 w-16 h-16 pointer-events-none"></canvas>
+      <!-- 精致旋转黑胶唱片 -->
+      <div id="vinylDisc" class="vinyl-record w-11 h-11 rounded-full border border-champagne-300/55 shadow-[0_8px_24px_rgba(0,0,0,0.65),0_0_18px_rgba(246,210,139,0.22)] flex items-center justify-center vinyl-paused transition-transform duration-300 group-hover:scale-105">
+        <div class="w-4 h-4 rounded-full bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-500 border border-cosmic-950/60 flex items-center justify-center shadow-inner relative z-10">
+          <div class="w-1.5 h-1.5 rounded-full bg-cosmic-950"></div>
+        </div>
+      </div>
+      <!-- 精致金色迷你唱针 -->
+      <svg viewBox="0 0 48 48" class="vinyl-arm absolute -top-1 -right-1.5 w-8 h-8 pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]" fill="none">
+        <circle cx="38" cy="10" r="3.5" fill="#F6D28B" stroke="#0B1124" stroke-width="1.2" />
+        <path d="M37.5 12.5 L31 28 L25 32.5" stroke="#FBE8C2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="21.5" y="30.5" width="5" height="3.2" rx="1" transform="rotate(-36 21.5 30.5)" fill="#E8B86D" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       主体电影感画册容器
+       ========================================================= -->
+  <main class="editorial-shell">
+
+    <!-- =======================================================
+         第 1 幕：电影感星夜入口（Cinematic Starry Portal Cover）
+         ======================================================= -->
+    <section id="act-1" class="relative min-h-screen flex flex-col items-center justify-between px-6 pt-20 pb-12 overflow-hidden">
+      <!-- 宇宙极光渐变背景 -->
+      <div class="aurora-blob absolute -top-20 -left-24 w-80 h-80 rounded-full bg-indigo-600/25 blur-[90px] pointer-events-none"></div>
+      <div class="aurora-blob absolute top-1/3 -right-24 w-72 h-72 rounded-full bg-champagne-400/15 blur-[90px] pointer-events-none" style="animation-delay: -4s;"></div>
+      <div class="aurora-blob absolute bottom-10 left-1/4 w-64 h-64 rounded-full bg-roseamber/15 blur-[90px] pointer-events-none" style="animation-delay: -7s;"></div>
+
+      <!-- 顶部杂志眉标 -->
+      <div class="relative z-10 text-center space-y-2 reveal visible">
+        <p class="font-display text-[10.5px] tracking-[0.28em] text-champagne-300/90 uppercase">
+          2026 ANNUAL OBSERVATION · COLLECTOR'S EDITION
+        </p>
+        <div class="flex items-center justify-center gap-2">
+          <span class="w-8 h-[1px] bg-gradient-to-r from-transparent to-champagne-300/60"></span>
+          <span class="text-champagne-300 text-xs">✦</span>
+          <span class="w-8 h-[1px] bg-gradient-to-l from-transparent to-champagne-300/60"></span>
+        </div>
+      </div>
+
+      <!-- 中央主视觉：旋转金色星盘 + 3D 搪胶质感 POP MART 星星人 -->
+      <div class="relative z-10 flex flex-col items-center my-4">
+        <div class="relative w-64 h-64 flex items-center justify-center">
+          <!-- 外层旋转星盘环 -->
+          <svg viewBox="0 0 260 260" class="absolute inset-0 w-full h-full orbit-cw opacity-65 pointer-events-none">
+            <circle cx="130" cy="130" r="120" fill="none" stroke="url(#goldRing)" stroke-width="0.9" stroke-dasharray="4 6" />
+            <circle cx="130" cy="130" r="102" fill="none" stroke="rgba(246,210,139,0.22)" stroke-width="0.7" />
+            <circle cx="250" cy="130" r="3" fill="#F6D28B" />
+            <circle cx="10" cy="130" r="2" fill="#E8A87C" />
+            <circle cx="130" cy="10" r="2.5" fill="#FBE8C2" />
+            <defs>
+              <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F6D28B" stop-opacity="0.9" />
+                <stop offset="50%" stop-color="#E8A87C" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#F6D28B" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- 内层反向星座环 -->
+          <svg viewBox="0 0 260 260" class="absolute inset-0 w-full h-full orbit-ccw opacity-50 pointer-events-none">
+            <circle cx="130" cy="130" r="84" fill="none" stroke="rgba(246,210,139,0.3)" stroke-width="0.8" stroke-dasharray="1 7" />
+            <path d="M130 46 L133 52 L139 53 L134 57 L136 63 L130 60 L124 63 L126 57 L121 53 L127 52 Z" fill="#F6D28B" />
+          </svg>
+
+          <!-- 柔和背后星光晕 -->
+          <div class="absolute w-36 h-36 rounded-full bg-champagne-300/20 blur-2xl"></div>
+
+          <!-- 可点击弹跳的星星人容器（参考 Twinkle Twinkle 手绘绘本风格形象） -->
+          <div id="heroTwinkleSlot" onclick="triggerTwinkleBounce(this, event)" class="relative z-10 w-48 h-48 flex items-center justify-center twinkle-float cursor-pointer" title="点一点星星人 ✨">
+            <img src="./images/twinkle-hero.png" alt="Twinkle Twinkle 星星人" class="w-48 h-48 object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.62)] select-none pointer-events-none" />
+          </div>
+        </div>
+
+        <!-- 主副标题 -->
+        <div class="text-center mt-2 space-y-2.5">
+          <h1 class="font-serif text-[27px] font-semibold tracking-[0.06em] bg-gradient-to-r from-parchment-50 via-champagne-200 to-parchment-50 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(246,210,139,0.25)]">
+            2026 · 我们的星光观测报告
+          </h1>
+          <p class="text-[13px] tracking-[0.24em] text-champagne-300/85 font-light">
+            2027 跨年限定典藏版
+          </p>
+        </div>
+      </div>
+
+      <!-- 底部流光开启按钮 -->
+      <div class="relative z-10 w-full flex flex-col items-center">
+        <button id="startPortalBtn" class="group relative inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-champagne-500 via-champagne-300 to-champagne-400 text-cosmic-950 font-serif text-[14.5px] font-semibold tracking-[0.12em] shadow-[0_0_32px_rgba(246,210,139,0.42)] hover:shadow-[0_0_46px_rgba(246,210,139,0.65)] active:scale-[0.97] transition-all cursor-pointer">
+          <span>点亮 2026，奔赴 2027</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M19 12l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <p class="swipe-note">也可以上滑翻页</p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 2 幕：年度数据星图（Animated Annual Data Constellation）
+         ======================================================= -->
+    <section id="act-2" class="relative px-5 py-20">
+      <div class="reveal mb-8">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-display text-[11px] tracking-[0.26em] text-champagne-300 uppercase">Chapter 01 · Constellation</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-champagne-300/45 to-transparent"></div>
+        </div>
+        <h2 class="font-serif text-[22px] text-parchment-50 tracking-wide">这一年，我们一起点亮了……</h2>
+        <p class="text-xs text-parchment-200/65 mt-2 leading-relaxed">
+          把 2026 的每一次碰杯、远行与大笑连成星轨，原来我们攒下了这么多闪闪发光的刻度。
+        </p>
+      </div>
+
+      <!-- 2x2 发光星图数据卡片 -->
+      <div class="relative grid grid-cols-2 gap-3.5" id="statsGrid">
+        <!-- 背景细星座连线 -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 360 280" preserveAspectRatio="none">
+          <path d="M90 70 L270 70 L90 210 L270 210 Z" fill="none" stroke="#F6D28B" stroke-width="0.8" stroke-dasharray="3 4" />
+        </svg>
+
+        <div class="reveal glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-baseline gap-1">
+              <span class="counter font-display text-[38px] font-bold text-champagne-300 leading-none" data-target="1">0</span>
+              <span class="font-serif text-xs text-champagne-200/80">场</span>
+            </div>
+            <div class="card-icon-badge w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <img src="./assets/icons/stat-mountain.png" alt="山水远行" class="w-5 h-5 object-contain" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="font-serif text-[13.5px] text-parchment-50">跨越山水的远行</p>
+            <p class="text-[11px] text-parchment-200/60 mt-1">桂林 5 天 4 晚</p>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-4 flex flex-col justify-between" style="transition-delay: 80ms;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-baseline gap-1">
+              <span class="counter font-display text-[38px] font-bold text-champagne-300 leading-none" data-target="7" data-suffix="+">0</span>
+              <span class="font-serif text-xs text-champagne-200/80">场</span>
+            </div>
+            <div class="card-icon-badge w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <img src="./assets/icons/stat-food.png" alt="硬核干饭" class="w-5 h-5 object-contain" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="font-serif text-[13.5px] text-parchment-50">不重样的硬核干饭</p>
+            <p class="text-[11px] text-parchment-200/60 mt-1">从春天吃到岁末</p>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-4 flex flex-col justify-between" style="transition-delay: 160ms;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-baseline gap-1">
+              <span class="counter font-display text-[38px] font-bold text-champagne-300 leading-none" data-target="2">0</span>
+              <span class="font-serif text-xs text-champagne-200/80">次</span>
+            </div>
+            <div class="card-icon-badge w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <img src="./assets/icons/stat-shrimp.png" alt="小龙虾" class="w-5 h-5 object-contain" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="font-serif text-[13.5px] text-parchment-50">真爱复购冠军</p>
+            <p class="text-[11px] text-champagne-300 mt-1">肥肥虾庄实锤 ✦</p>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-4 flex flex-col justify-between" style="transition-delay: 240ms;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-baseline gap-1">
+              <span class="counter font-display text-[38px] font-bold text-champagne-300 leading-none" data-target="1">0</span>
+              <span class="font-serif text-xs text-champagne-200/80">次</span>
+            </div>
+            <div class="card-icon-badge w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <img src="./assets/icons/stat-moon.png" alt="熬夜通宵" class="w-5 h-5 object-contain" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <p class="font-serif text-[13.5px] text-parchment-50">黑夜熬到天亮</p>
+            <p class="text-[11px] text-parchment-200/60 mt-1">万圣节疯狂通宵</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 陶喆《二十二》歌词意象注脚 -->
+      <div class="reveal mt-8 text-center px-4">
+        <p class="font-serif italic text-[12px] text-champagne-200/75 tracking-wider leading-relaxed">
+          “就像陶喆唱过的温柔旋律，最好的年纪，总有最好的朋友在身边。”
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 3 幕：春日出逃（3–4月 · 滨寿司 & 桂林五日游 3D 拍立得叠卡）
+         ======================================================= -->
+    <section id="act-3" class="relative px-5 py-20">
+      <div class="reveal mb-7">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-display text-[11px] tracking-[0.26em] text-champagne-300 uppercase">Chapter 02 · Spring Escape</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-champagne-300/45 to-transparent"></div>
+        </div>
+        <h2 class="font-serif text-[22px] text-parchment-50 tracking-wide">春日出逃 · 从滨寿司到桂林山水</h2>
+      </div>
+
+      <!-- 3.11 序曲徽章 -->
+      <div class="reveal glass-card rounded-2xl p-4 mb-5 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-display text-xs font-semibold text-champagne-300 tracking-wider">2026.03.11</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-champagne-300/15 text-champagne-200">春日序曲</span>
+          </div>
+          <h3 class="font-serif text-[15px] text-parchment-50">群光广场 · 滨寿司</h3>
+          <p class="text-[11.5px] text-parchment-200/65 mt-1">春天的第一顿寿司，拉开了今年无数次约饭的序幕。</p>
+        </div>
+        <div class="card-icon-badge w-11 h-11 rounded-2xl flex items-center justify-center shrink-0">
+          <img src="./assets/icons/sushi.png" alt="滨寿司" class="w-7 h-7 object-contain" />
+        </div>
+      </div>
+
+      <!-- 桂林登机牌/车票样式卡片 -->
+      <div class="reveal glass-card rounded-2xl p-5 mb-7 relative overflow-hidden">
+        <div class="flex items-center justify-between text-[10px] tracking-[0.22em] text-champagne-300/80 uppercase mb-3">
+          <span>BOARDING PASS · GUILIN TRIP</span>
+          <span>5 DAYS 4 NIGHTS</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-display text-2xl font-bold text-parchment-50 tracking-wider">WUHAN</p>
+            <p class="text-[10.5px] text-parchment-200/55">出发地</p>
+          </div>
+          <div class="flex-1 flex flex-col items-center px-3">
+            <img src="./assets/icons/flight-plane.png" alt="航班" class="w-5 h-5 object-contain rotate-45 mb-0.5" />
+            <div class="w-full border-b border-dashed border-champagne-300/45 my-1"></div>
+            <span class="font-display text-[11px] text-champagne-200 tracking-widest">04.03 — 04.07</span>
+          </div>
+          <div class="text-right">
+            <p class="font-display text-2xl font-bold text-parchment-50 tracking-wider">GUILIN</p>
+            <p class="text-[10.5px] text-parchment-200/55">山水出逃</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D 可滑动/点击飞出的拍立得叠卡（已嵌入全部 6 张真实桂林照片） -->
+      <div class="reveal">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span class="text-[11px] text-parchment-200/70">左右滑动或点击切牌 · 点画面放大</span>
+          <span id="deckCounter" class="font-display text-xs text-champagne-300 tracking-widest">01 / 06</span>
+        </div>
+
+        <div id="polaroidDeck" class="polaroid-deck"></div>
+
+        <!-- 底部胶片缩略图条 + 切换按钮 -->
+        <div class="mt-4 flex items-center gap-2">
+          <button onclick="prevPolaroid()" aria-label="上一张" class="w-8 h-8 rounded-full bg-cosmic-800/80 border border-champagne-300/30 text-champagne-200 flex items-center justify-center shrink-0 hover:bg-champagne-300/20 cursor-pointer">‹</button>
+          <div id="filmstrip" class="flex-1 flex gap-2 overflow-x-auto no-scrollbar py-1 px-1"></div>
+          <button onclick="nextPolaroid()" aria-label="下一张" class="w-8 h-8 rounded-full bg-cosmic-800/80 border border-champagne-300/30 text-champagne-200 flex items-center justify-center shrink-0 hover:bg-champagne-300/20 cursor-pointer">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 4 幕：2026 烟火气时间轴（5–10月）
+         ======================================================= -->
+    <section id="act-4" class="relative px-5 py-20">
+      <div class="reveal mb-9">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-display text-[11px] tracking-[0.26em] text-champagne-300 uppercase">Chapter 03 · Culinary</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-champagne-300/45 to-transparent"></div>
+        </div>
+        <h2 class="font-serif text-[22px] text-parchment-50 tracking-wide">烟火气编年史 · 5–10 月</h2>
+        <p class="text-xs text-parchment-200/65 mt-1.5">没有什么烦恼，是一顿烧烤和小龙虾解决不了的。</p>
+      </div>
+
+      <!-- 发光竖向星座时间轴 -->
+      <div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-[1.5px] before:bg-gradient-to-b before:from-champagne-300/70 before:via-roseamber/50 before:to-champagne-300/20">
+
+        <!-- 5.17 肥肥虾庄 -->
+        <div class="reveal relative">
+          <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-cosmic-900 border-2 border-champagne-300 shadow-[0_0_12px_rgba(246,210,139,0.9)]"></span>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display text-sm font-semibold text-champagne-300">05.17</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-champagne-300/15 text-champagne-200">入夏第一口小龙虾</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-[15.5px] text-parchment-50">肥肥虾庄</h3>
+                <p class="text-[12px] text-parchment-200/70 mt-1.5 leading-relaxed">
+                  开启年度真爱餐厅的第一顿，热腾腾的油焖大虾配晚风，快乐直接拉满。
+                </p>
+              </div>
+              <div class="card-icon-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                <img src="./assets/icons/food-lobster.png" alt="小龙虾" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8月 吴记烧烤 -->
+        <div class="reveal relative">
+          <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-cosmic-900 border-2 border-roseamber shadow-[0_0_12px_rgba(232,168,124,0.85)]"></span>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display text-sm font-semibold text-champagne-300">08 月</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-roseamber/20 text-roseamber">仲夏夜炭火</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-[15.5px] text-parchment-50">吴记烧烤</h3>
+                <p class="text-[12px] text-parchment-200/70 mt-1.5 leading-relaxed">
+                  仲夏夜的炭火、滋滋冒油的烤串与吹不散的晚风，聊不完的天都在这里。
+                </p>
+              </div>
+              <div class="card-icon-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                <img src="./assets/icons/grill.png" alt="烧烤" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10.18 肥肥虾庄（二刷） -->
+        <div class="reveal relative">
+          <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-champagne-300 border-2 border-cosmic-900 shadow-[0_0_16px_rgba(246,210,139,1)]"></span>
+          <div class="glass-card rounded-2xl p-4 border-champagne-300/45">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display text-sm font-semibold text-champagne-300">10.18</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-300 text-cosmic-950 font-semibold">二刷 · 年度复购榜首</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-[15.5px] text-parchment-50">肥肥虾庄（二刷）</h3>
+                <p class="text-[12px] text-parchment-200/75 mt-1.5 leading-relaxed">
+                  念念不忘必有回响，肥肥虾庄稳坐今年复购第一名，真爱无需多言。
+                </p>
+              </div>
+              <div class="card-icon-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 border-champagne-300/45">
+                <img src="./assets/icons/food-crown.png" alt="冠军" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10.21 梦时代 · 前夫的店烧烤 -->
+        <div class="reveal relative">
+          <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-cosmic-900 border-2 border-champagne-300 shadow-[0_0_12px_rgba(246,210,139,0.9)]"></span>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display text-sm font-semibold text-champagne-300">10.21</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-400/20 text-indigo-200">年度最默契干饭周</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-[15.5px] text-parchment-50">梦时代 · 前夫的店烧烤</h3>
+                <p class="text-[12px] text-parchment-200/70 mt-1.5 leading-relaxed">
+                  刚吃完虾才隔了三天就又默契约上——铁杆饭友认证实锤！
+                </p>
+              </div>
+              <div class="card-icon-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                <img src="./assets/icons/food-skewer.png" alt="烤串" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 5 幕：年度高光夜 · 10.31 万圣节通宵副本
+         ======================================================= -->
+    <section id="act-5" class="relative px-5 py-24 halloween-sky border-y border-champagne-300/15 overflow-hidden">
+      <div class="absolute top-10 right-6 w-40 h-40 rounded-full bg-fuchsia-500/15 blur-[65px] pointer-events-none"></div>
+      <div class="absolute bottom-10 left-4 w-44 h-44 rounded-full bg-orange-500/15 blur-[70px] pointer-events-none"></div>
+
+      <div class="reveal mb-10">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-display text-[11px] tracking-[0.26em] text-roseamber uppercase">Chapter 04 · 2026.10.31</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-roseamber/55 to-transparent"></div>
+        </div>
+        <h2 class="font-serif text-[22px] text-parchment-50 tracking-wide">年度高光夜 · 万圣节通宵副本</h2>
+        <p class="text-xs text-parchment-200/70 mt-1.5">从午夜霓虹到凌晨沸腾锅底，再到晨光微亮。</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="reveal glass-card rounded-2xl p-5 border-fuchsia-300/25 flex items-center justify-between gap-3.5">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="font-display text-lg font-bold text-fuchsia-300 tracking-wider">21:00</span>
+              <span class="h-[1px] w-6 bg-fuchsia-300/40"></span>
+              <h3 class="font-serif text-[15.5px] text-parchment-50">江汉路万圣节</h3>
+            </div>
+            <p class="text-[12.5px] text-parchment-200/80 leading-relaxed">
+              扎进沸腾的晚秋人海里撒欢，把所有日常的疲惫全都抛在霓虹灯影里。
+            </p>
+          </div>
+          <div class="card-icon-badge w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border-fuchsia-300/25">
+            <img src="./assets/icons/pumpkin_c.png" alt="万圣节" class="w-7 h-7 object-contain" />
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-5 border-orange-300/30 flex items-center justify-between gap-3.5" style="transition-delay: 100ms;">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="font-display text-lg font-bold text-roseamber tracking-wider">02:00</span>
+              <span class="h-[1px] w-6 bg-roseamber/45"></span>
+              <h3 class="font-serif text-[15.5px] text-parchment-50">凌晨海底捞</h3>
+            </div>
+            <p class="text-[12.5px] text-parchment-200/80 leading-relaxed">
+              热气腾腾的滚烫锅底，是深夜熬夜人最治愈的终极续命仪式。
+            </p>
+          </div>
+          <div class="card-icon-badge w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border-orange-300/30">
+            <img src="./assets/icons/hotpot.png" alt="海底捞" class="w-8 h-8 object-contain" />
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-5 border-champagne-300/40 flex items-center justify-between gap-3.5" style="transition-delay: 200ms;">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="font-display text-lg font-bold text-champagne-300 tracking-wider">06:00</span>
+              <span class="h-[1px] w-6 bg-champagne-300/45"></span>
+              <h3 class="font-serif text-[15.5px] text-parchment-50">网鱼电竞通宵一整晚</h3>
+            </div>
+            <p class="text-[12.5px] text-parchment-200/85 leading-relaxed">
+              从黑夜并肩熬到晨光微亮，一起完成 2026 最放肆、最难忘的一夜！
+            </p>
+          </div>
+          <div class="card-icon-badge w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border-champagne-300/35">
+            <img src="./assets/icons/gamepad_c.png" alt="网鱼电竞" class="w-8 h-8 object-contain" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 6 幕：岁末收官 · 12.19（3D 全息电影票根 + 九十九里棠）
+         ======================================================= -->
+    <section id="act-6" class="relative px-5 py-20">
+      <div class="reveal mb-8">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-display text-[11px] tracking-[0.26em] text-champagne-300 uppercase">Chapter 05 · December</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-champagne-300/45 to-transparent"></div>
+        </div>
+        <h2 class="font-serif text-[22px] text-parchment-50 tracking-wide">岁末收官 · 12.19</h2>
+        <p class="text-xs text-parchment-200/60 mt-1">轻触或滑动下方票根，感受全息星光反光</p>
+      </div>
+
+      <!-- 3D 交互全息电影票根（复仇者联盟5 · 毁灭日典藏风格） -->
+      <div class="reveal" style="perspective: 950px;">
+        <div id="holoTicket" class="holo-ticket rounded-2xl">
+          <div id="holoSheen" class="holo-sheen"></div>
+
+          <!-- 顶部：复联5 毁灭日海报视觉横幅 -->
+          <div class="relative h-56 w-full overflow-hidden">
+            <img src="./images/avengers5-poster.jpg" alt="复仇者联盟5 海报" class="w-full h-full object-cover object-[center_26%] scale-[1.03]" />
+            <!-- 毁灭博士翡翠暗雾渐隐遮罩 -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#04100C]/65 via-transparent to-[#091D16]"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#091D16] via-[#091D16]/35 to-transparent"></div>
+
+            <!-- 顶部影厅制式条 -->
+            <div class="absolute top-3 left-3.5 right-3.5 flex items-center justify-between text-[9.5px] tracking-[0.2em] uppercase">
+              <span class="px-2 py-0.5 rounded bg-black/55 backdrop-blur-md border border-emerald-400/35 text-emerald-200 font-display">IMAX · DOLBY</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-400/20 backdrop-blur-md border border-emerald-300/40 text-emerald-100 font-semibold">VIP · 02 SEATS</span>
+            </div>
+
+            <!-- 海报标语浮层 -->
+            <div class="absolute bottom-2.5 inset-x-4 text-center">
+              <p class="text-[10.5px] tracking-[0.34em] text-emerald-100/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] font-serif">
+                选择皆有代价 · 毁灭将至 · 终局未定
+              </p>
+            </div>
+          </div>
+
+          <!-- 中段：复仇者联盟5 金属纪念票面 + 经典复联徽章元素 -->
+          <div class="relative z-10 px-5 pt-3.5 pb-5">
+            <!-- 背景巨型复联 "A" 水印 -->
+            <svg viewBox="0 0 120 120" class="absolute -right-4 -top-2 w-32 h-32 text-emerald-400/[0.08] pointer-events-none" fill="currentColor">
+              <path d="M60 10 A50 50 0 1 0 104 84 L95 79 A40 40 0 1 1 60 20 Z" />
+              <path d="M62 16 L30 98 L43 98 L51 77 L71 77 L71 86 L87 71 L71 56 L71 65 L56 65 L66 37 L74 61 L86 61 L71 16 Z" />
+            </svg>
+
+            <!-- MARVEL STUDIOS 经典红标 -->
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="marvel-box text-[11px]">MARVEL</span>
+                <span class="font-display text-[10.5px] tracking-[0.18em] text-emerald-100/90 border-y border-emerald-200/45 py-0.5 leading-none">STUDIOS</span>
+                <span class="text-[10px] text-emerald-300/75 ml-1 tracking-widest">漫威影业</span>
+              </div>
+              <span class="font-display text-[9.5px] tracking-[0.2em] text-emerald-300/80">DOOMSDAY</span>
+            </div>
+
+            <!-- 主片名 + 影票图标 -->
+            <div class="flex items-center justify-between gap-3 mt-1">
+              <div>
+                <h3 class="avengers-title font-serif text-[25px] font-bold tracking-[0.1em] leading-tight">《复仇者联盟5》</h3>
+                <p class="font-display text-[9.5px] tracking-[0.26em] text-emerald-200/65 mt-0.5">AVENGERS: DOOMSDAY · COLLECTOR PASS</p>
+              </div>
+              <div class="avengers-badge-chip w-11 h-11 rounded-2xl flex items-center justify-center shrink-0">
+                <img src="./assets/icons/ticket_c.png" alt="电影票" class="w-7 h-7 object-contain" />
+              </div>
+            </div>
+
+            <!-- 复联英雄经典元素微章条（复联A / 美队振金盾 / 雷神战斧雷电 / 毁灭博士面具 / 方舟反应堆） -->
+            <div class="mt-3.5 grid grid-cols-5 gap-1.5">
+              <!-- 1. 复联 A 徽章 -->
+              <div class="avengers-badge-chip rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5" title="Avengers">
+                <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none">
+                  <circle cx="16" cy="16" r="12" stroke="#34D399" stroke-width="1.6" stroke-dasharray="58 14" />
+                  <path d="M16.5 6.5 L9.5 24.5 H12.8 L14.5 19.8 H19.2 L19.2 22 L23.2 18.2 L19.2 14.5 V16.8 H15.6 L17.6 11.4 L19.8 16 H22.5 L18.5 6.5 Z" fill="#D1FAE5" />
+                </svg>
+                <span class="text-[8px] text-emerald-200/70 font-display tracking-wider">AVENGERS</span>
+              </div>
+              <!-- 2. 美队振金盾牌 -->
+              <div class="avengers-badge-chip rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5" title="Vibranium Shield">
+                <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none">
+                  <circle cx="16" cy="16" r="12" fill="#DC2626" />
+                  <circle cx="16" cy="16" r="9" fill="#E5E7EB" />
+                  <circle cx="16" cy="16" r="6.2" fill="#DC2626" />
+                  <circle cx="16" cy="16" r="3.8" fill="#1D4ED8" />
+                  <path d="M16 12.8 L16.9 15 L19.2 15.1 L17.4 16.5 L18 18.7 L16 17.4 L14 18.7 L14.6 16.5 L12.8 15.1 L15.1 15 Z" fill="#FFFFFF" />
+                </svg>
+                <span class="text-[8px] text-emerald-200/70 font-display tracking-wider">SHIELD</span>
+              </div>
+              <!-- 3. 毁灭博士绿光面具 -->
+              <div class="avengers-badge-chip rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 border-emerald-400/45" title="Doctor Doom">
+                <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none">
+                  <path d="M16 4 C9 4 5.5 10 5 19 L9 26 L16 28 L23 26 L27 19 C26.5 10 23 4 16 4 Z" fill="#064E3B" stroke="#34D399" stroke-width="1.2" />
+                  <path d="M10.5 11 L16 9 L21.5 11 L20.5 22 L16 24.5 L11.5 22 Z" fill="#9CA3AF" stroke="#374151" stroke-width="0.9" />
+                  <path d="M12.2 14.8 L14.8 15.5 L12.4 16.3 Z" fill="#34D399" />
+                  <path d="M19.8 14.8 L17.2 15.5 L19.6 16.3 Z" fill="#34D399" />
+                  <path d="M13 19.5 H19 M13.5 21.2 H18.5" stroke="#1F2937" stroke-width="1" stroke-linecap="round" />
+                </svg>
+                <span class="text-[8px] text-emerald-300 font-display tracking-wider">DOOM</span>
+              </div>
+              <!-- 4. 雷神闪电战锤 -->
+              <div class="avengers-badge-chip rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5" title="Thor">
+                <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none">
+                  <rect x="8" y="8" width="16" height="9" rx="2" fill="#CBD5E1" stroke="#60A5FA" stroke-width="1.2" />
+                  <rect x="14.5" y="17" width="3" height="10" rx="1" fill="#92400E" />
+                  <path d="M16.5 9.5 L13.5 13 H16 L14.5 16 L18.5 12 H16 Z" fill="#38BDF8" />
+                </svg>
+                <span class="text-[8px] text-emerald-200/70 font-display tracking-wider">THOR</span>
+              </div>
+              <!-- 5. 方舟反应堆 -->
+              <div class="avengers-badge-chip rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5" title="Arc Reactor">
+                <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none">
+                  <circle cx="16" cy="16" r="10.5" stroke="#67E8F9" stroke-width="1.8" stroke-dasharray="4 2.6" />
+                  <circle cx="16" cy="16" r="6.2" fill="#0891B2" fill-opacity="0.35" stroke="#A5F3FC" stroke-width="1.3" />
+                  <circle cx="16" cy="16" r="2.6" fill="#ECFEFF" />
+                </svg>
+                <span class="text-[8px] text-emerald-200/70 font-display tracking-wider">STARK</span>
+              </div>
+            </div>
+
+            <!-- 场次与条形码区 -->
+            <div class="mt-4 pt-3 border-t border-emerald-300/20 flex items-center justify-between gap-2 text-[10.5px] text-emerald-100/80 font-display tracking-widest">
+              <div>
+                <p class="text-[8.5px] text-emerald-300/60">SHOWTIME</p>
+                <p>2026.12.19</p>
+              </div>
+              <div>
+                <p class="text-[8.5px] text-emerald-300/60">FORMAT</p>
+                <p>IMAX · CINITY</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[8.5px] text-emerald-300/60">SEAT</p>
+                <p>SIDE BY SIDE</p>
+              </div>
+            </div>
+            <div class="mt-2.5 flex items-center gap-2.5 opacity-80">
+              <div class="ticket-barcode h-4 flex-1 rounded-sm"></div>
+              <span class="font-display text-[8.5px] tracking-[0.22em] text-emerald-200/70 shrink-0">AV5·20261219</span>
+            </div>
+          </div>
+
+          <!-- 虚线撕口（由复联翡翠绿过渡到九十九里棠暖金） -->
+          <div class="relative h-6 flex items-center bg-gradient-to-b from-transparent to-cosmic-950/60">
+            <div class="ticket-notch left"></div>
+            <div class="w-full border-t border-dashed border-emerald-300/35 mx-4"></div>
+            <div class="ticket-notch right"></div>
+          </div>
+
+          <!-- 下半：九十九里棠暖胃收尾 -->
+          <div class="relative z-10 p-5 pt-3.5 bg-gradient-to-b from-cosmic-950/70 to-[#11162B]/90">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2.5">
+                <img src="./assets/icons/ramen2.png" alt="暖胃晚餐" class="w-6 h-6 object-contain" />
+                <span class="font-serif text-[15.5px] font-medium text-champagne-200">九十九里棠</span>
+              </div>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-champagne-300/15 text-champagne-300">暖胃收尾</span>
+            </div>
+            <p class="text-[12.5px] text-parchment-200/80 leading-relaxed">
+              看完大银幕里波澜壮阔的复联终局之战，再一起吃一顿热乎乎的暖胃晚餐。2026 在十二月温柔落款，而我们的下一章马上开场。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         第 7 幕：3D 火漆印长信 + POP MART 星星人 2027 盲盒 + 互动烟花
+         ======================================================= -->
+    <section id="act-7" class="relative px-5 pt-20 pb-28">
+      <div class="reveal text-center mb-10">
+        <p class="font-display text-[11px] tracking-[0.28em] text-champagne-300 uppercase mb-2">Final Chapter · 2027</p>
+        <h2 class="font-serif text-2xl text-parchment-50 tracking-wider">给你的 2027 跨年长信</h2>
+      </div>
+
+      <!-- 3D 透视信封与星星人火漆印 -->
+      <div class="reveal envelope-stage max-w-[350px] mx-auto mb-8">
+        <button id="envelopeBox" aria-controls="letterDrawer" aria-expanded="false" onclick="openEnvelope()" class="relative bg-gradient-to-b from-parchment-100 to-parchment-200 rounded-2xl shadow-[0_22px_55px_rgba(0,0,0,0.65)] overflow-hidden cursor-pointer border border-champagne-300/50 transition-transform active:scale-[0.98]">
+          <!-- 信封翻盖 -->
+          <span class="block envelope-flap relative h-28 bg-parchment-50 border-b border-champagne-400/30" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></span>
+          <!-- 信封下体 -->
+          <span class="h-24 flex flex-col items-center justify-end pb-4">
+            <span id="envelopeHint" class="text-[11.5px] text-cosmic-800/80 font-serif tracking-[0.16em]">轻触星星人火漆印 · 拆开 2027 长信</span>
+          </span>
+          <!-- 发光星星人火漆印 -->
+          <span class="wax-seal-btn absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-500 shadow-[0_6px_22px_rgba(200,150,75,0.65)] border-2 border-parchment-50/70 flex items-center justify-center">
+            <svg viewBox="0 0 60 60" class="w-10 h-10 text-cosmic-950" fill="currentColor">
+              <path d="M30 8 C32 8 35 18 38 20 C41 22 51 22 52 25 C53 28 45 34 44 37 C43 40 47 50 44 52 C41 54 33 48 30 48 C27 48 19 54 16 52 C13 50 17 40 16 37 C15 34 7 28 8 25 C9 22 19 22 22 20 C25 18 28 8 30 8 Z" />
+              <circle cx="25" cy="31" r="2" fill="#FCF9F2" />
+              <circle cx="35" cy="31" r="2" fill="#FCF9F2" />
+              <path d="M27.5 35.5 Q30 38 32.5 35.5" fill="none" stroke="#FCF9F2" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- 展开的暖金羊皮纸长信 -->
+      <div id="letterDrawer" class="letter-drawer" tabindex="-1">
+        <div class="letter-inner">
+          <article class="parchment-paper rounded-2xl text-cosmic-900 border border-champagne-400/50 font-serif tracking-wide">
+            <p>Luyulll：</p>
+            <p>展信佳。</p>
+            <p>首先，很想跟你说一声抱歉。这是一封迟到了一整年的回信。</p>
+            <p>还记得去年这个时候，收到你的信，我的第一反应其实是大脑一片空白。印象里那天凌晨，我把那封信反反复复读了好多遍，读完了又忍不住划回去，看看前面已经看过的那些话。</p>
+            <p>怎么形容当时的心情呢？</p>
+            <p>大概是人生第一次收到如此厚重的一份礼物，超级无敌爆炸感动，也超级无敌爆炸庆幸。</p>
+            <p>原来在一些我自己都快要忘记的日子里，有一个人曾经这样认真地观察过我，记得我说过的话、做过的事，甚至记得一些连我自己都未曾留意过的小细节。更奇妙的是，透过你的文字，我好像认识了一个和自己印象里不太一样的赵宇恒。</p>
+            <p>一个在你眼里，原来有这么多值得被喜欢的地方的赵宇恒。</p>
+            <p>说实话，当时真的很想立刻回复你。可是对着聊天框想了很久，又觉得无论说些什么，寥寥几行的消息好像都不足以回应你那么长的一封信。一句谢谢显得太轻，一句感动又实在概括不了我当时的心情。</p>
+            <p>总想着等自己有时间了，等想好该怎么说了，一定要认认真真地给你写一封回信。</p>
+            <p>结果这一等，居然等到了又一年的年末。</p>
+            <p>好吧，只能在这里再次致歉了。不过，想想在一年之后的同一个时间，写一封跨时空的回信，好像也有一点浪漫吧～</p>
+            <p>其实，这一年里，我偶尔也会想起你在信里写的那些话。</p>
+            <p>说实话，也许是成长环境的缘故，我好像很早就习惯了给自己做的每一件事情寻找一个最优解。大到一些关于未来的选择，小到有时候说一句话、回一条消息，我都会下意识地想一想，这样做合不合适，有没有更好的方式，对方会怎么想，会不会给别人添麻烦。</p>
+            <p>久而久之，连我自己都习惯了这样的生活。</p>
+            <p>直到后来我发现，原来跟有些人待在一起的时候，可以不考虑太多。我很喜欢和你们在一起时那个说话不经过大脑的自己。喜欢脑子里突然冒出来一个莫名其妙的梗，不用考虑它到底好不好笑，就可以毫无顾忌地抛出来，我知道你总能稳稳地接住。我也喜欢我讲完一个冷笑话，你们一脸无语地吐槽。</p>
+            <p>有时候想想，我们在一起好像真的说了很多很多废话。可是我偏偏很喜欢说这些废话。</p>
+            <p>因为在很多场合里，我都习惯了先想一想，自己接下来要说的话有没有必要，有没有意义。而跟你们在一起的时候，好像仅仅是因为我想说，就可以说了。</p>
+            <p>这么想来，能够有几个可以放心说废话的人，实在是一件很幸福的事情。</p>
+            <p>还有一件事，后来我才慢慢明白。</p>
+            <p>以前我总觉得，朋友之间最舒服、最自然的相处方式，就是有想分享的事情时便去找对方，没有什么话题的时候就各自安好。哪怕很久没有联系，再见面的时候也依然可以像从前一样。</p>
+            <p>直到你在信里告诉我，其实你也是一个更愿意被动一点的人。</p>
+            <p>可是周潞玙，其实好多次，都是你更为主动。</p>
+            <p>如果那些时候，你也和我一样，觉得今天好像没什么特别值得分享的事情，算了吧；好像也没有什么合适的话题，还是下次再说吧。那我们之间，好像会少掉还挺有意思的事情？</p>
+            <p>甚至，我们还会不会成为今天这样好的朋友呢？</p>
+            <p>还好你没有。</p>
+            <p>以前我很少去想，一段让我觉得自然而然、舒服自在的友谊里，究竟有多少次，是有人先想到了我，然后决定来找我。</p>
+            <p>我也很少意识到，原来一个人主动找另一个人，有时候并不需要发生什么特别的事情。</p>
+            <p>可能只是今天突然想起你了，想知道你最近过得怎么样，想跟你说说话。</p>
+            <p>光是这样，就已经是一个很好的理由了。</p>
+            <p>所以以后，我也想多主动一点，虽然有点难。想到你的时候就来找你，有开心的事情就跟你说说，遇到烦心事的时候也试着跟你念叨念叨。</p>
+            <p>当然，也可能什么事情都没有，单纯地来骚扰一下你。</p>
+            <p>我还记得，你在信里说，如果当时在南京，我们俩一起去吃了那碗蟹黄面，你是不是就可以多了解我一点，我们是不是也可以多交一点心。</p>
+            <p>其实读到那里的时候，我心里有一种很难形容的感觉。</p>
+            <p>我没想到，在那次旅行结束了那么久之后，你还会惦记着一顿我们没能一起吃成的饭。更没想到，让你觉得遗憾的，是少了一次可以好好坐下来，多了解我一点的机会。</p>
+            <p>你看，你还在遗憾自己没能多了解我一点。</p>
+            <p>可我却因为读到了这几句话，多了解了你一点。</p>
+            <p>原来你会在意这些啊。</p>
+            <p>原来在那些大家一起嘻嘻哈哈、打打闹闹的日子之外，你也曾经想过，想找一个只有我们两个人的机会，听我讲讲那些平时不太会说出口的事情。</p>
+            <p>光是知道这一点，就已经很让我开心了。</p>
+            <p>而且，谁说交心就一定要在南京，一定要坐在一家蟹黄面馆里呢？</p>
+            <p>不过那碗面还是要吃的，这个不能算了。</p>
+            <p>你在信里说我细心，列举了好多好多让我自己看了都有些意外甚至从没注意到的小事。</p>
+            <p>可是我读着读着，满脑子想的是，怎么会有人把我随口说过的一句话、随手做过的一件事，记得这么清楚，记了这么久啊。</p>
+            <p>你花了那么长的篇幅来告诉我，我是一个多么细心的人，却好像从头到尾都没有发现，那个把这些琐碎的小事一件一件记下来，又在年末认真地写成一封信的人，才是真的细心得不得了。</p>
+            <p>周潞玙同学，在这一点上，你胜过我百倍千倍。</p>
+            <p>其实我一直觉得，你身上有一种很难得的能力。</p>
+            <p>你好像总能让身边的人感受到，自己是被你放在心上的。</p>
+            <p>很多时候，你可能并没有刻意去做些什么。只是在某个很普通的日子里，突然想起一件关于朋友的小事，记得对方曾经说过的一句话，或者主动来找一个同样不太会主动的人说说话。</p>
+            <p>可对于被你惦记着的那个人来说，这些事情真的会让人开心很久很久。</p>
+            <p>比如我。</p>
+            <p>都过去一整年了，我现在重新读起来，还是会觉得，哇，怎么这么幸运啊我。（暗爽中）</p>
+            <p>你说了那么多我的好，好到有时候我甚至有一点不好意思，心想，我真的有你说的那么好吗？</p>
+            <p>后来我觉得，也许我确实有你说的那么好吧~~~</p>
+            <p>不过，我想，那个会毫无顾忌地说着废话、讲着冷笑话，偶尔也能细心一点、照顾一下身边人的小赵，大概也只有在遇见了很好很好的你，遇见了你们之后，才会如此自在地出现。</p>
+            <p>所以，你在信里那么认真地感谢我出现在你的生活里。</p>
+            <p>而我想了很久，最想对你说的，恰好也是这句话。</p>
+            <p>谢谢你啊，周潞玙。</p>
+            <p>谢谢你愿意在那么多人里，选择和我成为朋友，选择和我们一起度过那些现在回想起来依然觉得很开心的日子。</p>
+            <p>也谢谢那个明明自己更愿意被动一点，却还是一次又一次主动来找我们的你。</p>
+            <p>我不知道以后我们在不同的城市，会过上怎样的生活。也许大家会越来越忙，见一次面需要提前很久商量时间，曾经群里一句话能凑齐的人，后来要翻着各自的日历才能找到一个共同的周末。</p>
+            <p>但我希望，过了很久很久以后，我们之间依然可以说很多很多的废话。</p>
+            <p>你不用攒够一件多么有趣的事情才来找我，也不用担心一件烦心事已经讲过很多遍了，再讲一次会不会让我觉得厌烦。</p>
+            <p>我也会努力记得，不要每次都等到自己已经把所有事情处理好了，才轻描淡写地告诉你，前段时间发生了一点事情，不过现在已经没事了。</p>
+            <p>偶尔也可以在事情还没有好起来的时候，就来找你说说话。</p>
+            <p>我想，这大概也是我从你去年那封信里，慢慢学会的一件事情。</p>
+            <p>好啦，啰啰嗦嗦写到这里，最后还是要说一句：</p>
+            <p>新年快乐呀，周潞玙同学。</p>
+            <p>希望新的一年，你有好多好多开心的事情可以跟我讲。</p>
+            <p>不开心的也可以。</p>
+            <p>已经讲过一遍，过了几天想起来还是觉得很委屈，想再讲一遍的，也可以。</p>
+            <p>也希望新的一年，那个总是记得别人、惦记别人、给身边的人带来许多温暖和快乐的周潞玙同学，自己也能被人好好地惦记着，拥有许许多多属于自己的幸福。当然，这其中也一定有我的一份。</p>
+            <p>还有，下次再去南京的时候，我们俩去吃蟹黄面吧。</p>
+            <p>最后，还有一句话，是我在去年那个凌晨，读完你的信之后，就很想很想回复你的。</p>
+            <p>和你做朋友，我也很幸福！</p>
+            <p class="text-right">2026 年末</p>
+            <p class="text-right !mt-0">小赵</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           POP MART 风格：2027 星星人限定盲盒（Blind Box）
+           ===================================================== -->
+      <div class="reveal mt-14 glass-card rounded-3xl p-6 text-center relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-champagne-300/15 blur-2xl pointer-events-none"></div>
+
+        <p class="font-display text-[10.5px] tracking-[0.26em] text-champagne-300 uppercase mb-1">POP MART · TWINKLE 2027</p>
+        <h3 class="font-serif text-lg text-parchment-50 mb-1.5">2027 星星人限定盲盒</h3>
+        <p class="text-[11.5px] text-parchment-200/65 mb-5">点击摇一摇盲盒，抽取你的 2027 专属友情兑换券（含隐藏款 SSR）</p>
+
+        <!-- 可点击摇晃的盲盒图标 -->
+        <button id="blindBoxBtn" onclick="drawBlindBox()" class="mx-auto w-28 h-28 rounded-2xl bg-gradient-to-br from-cosmic-700 via-cosmic-800 to-cosmic-900 border-2 border-champagne-300/60 shadow-[0_12px_32px_rgba(246,210,139,0.22)] flex flex-col items-center justify-center gap-1.5 hover:border-champagne-300 active:scale-95 transition-all cursor-pointer">
+          <img src="./assets/icons/gift_c.png" alt="星星人盲盒" class="w-11 h-11 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" />
+          <span class="font-serif text-[11px] text-champagne-200 tracking-widest">点我拆盒</span>
+        </button>
+
+        <!-- 抽出的盲盒卡片展示区 -->
+        <div id="blindBoxResult" aria-live="polite" class="hidden mt-6 rounded-2xl p-5 text-left transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span id="boxRarityBadge" class="text-[10px] font-display font-bold px-2.5 py-0.5 rounded-full tracking-widest"></span>
+            <span id="boxSerial" class="font-display text-[11px] text-parchment-200/60"></span>
+          </div>
+          <h4 id="boxTitle" class="font-serif text-base font-semibold text-champagne-200 mb-1.5"></h4>
+          <p id="boxDesc" class="text-[12.5px] text-parchment-200/80 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           终章互动烟花（点击按钮或轻触夜空燃放）
+           ===================================================== -->
+      <div id="finaleSky" class="reveal mt-12 text-center py-6 rounded-3xl border border-champagne-300/15 bg-cosmic-900/40 cursor-pointer" onclick="launchFireworkAt(event.clientX, event.clientY)">
+        <img src="./assets/icons/fireworks.png" alt="跨年烟花" class="w-12 h-12 mx-auto mb-2.5 object-contain drop-shadow-[0_4px_16px_rgba(246,210,139,0.35)]" />
+        <p class="font-serif text-2xl font-semibold tracking-[0.18em] bg-gradient-to-r from-champagne-200 via-parchment-50 to-roseamber bg-clip-text text-transparent mb-3">
+          2027 新年快乐
+        </p>
+        <p class="text-[11.5px] text-parchment-200/65 mb-5">轻触这片夜空任意位置，或点击下方按钮燃放跨年星光烟花</p>
+        <button onclick="event.stopPropagation(); launchGrandFireworks();" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-champagne-500 via-champagne-300 to-roseamber text-cosmic-950 font-serif text-[13.5px] font-semibold tracking-[0.12em] shadow-[0_0_28px_rgba(246,210,139,0.45)] active:scale-95 transition-all cursor-pointer">
+          <span>✦ 燃放 2027 跨年星光烟花</span>
+        </button>
+      </div>
+
+      <p class="mt-10 text-center font-display text-[10px] tracking-[0.26em] text-parchment-200/40">
+        2026 → 2027 · MADE WITH STARLIGHT & WARMTH
+      </p>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       全屏毛玻璃照片灯箱（Lightbox）
+       ========================================================= -->
+  <div id="lightboxModal" role="dialog" aria-label="桂林相册" aria-modal="true" class="fixed inset-0 z-50 hidden bg-cosmic-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-5" onclick="closeLightbox()">
+    <button aria-label="关闭" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-parchment-50 flex items-center justify-center text-lg hover:bg-white/20 cursor-pointer">✕</button>
+    <div class="relative max-w-[440px] w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" alt="桂林回忆" class="w-full max-h-[68vh] object-contain rounded-2xl shadow-2xl border border-champagne-300/25" />
+      <p id="lightboxCaption" class="font-serif text-sm text-parchment-50/95 text-center mt-4 leading-relaxed px-3"></p>
+      <div class="flex items-center gap-6 mt-5">
+        <button onclick="stepLightbox(-1)" class="px-4 py-1.5 rounded-full bg-white/10 border border-champagne-300/30 text-xs text-champagne-200 cursor-pointer">‹ 上一张</button>
+        <span id="lightboxIndex" class="font-display text-xs text-champagne-300 tracking-widest">01 / 06</span>
+        <button onclick="stepLightbox(1)" class="px-4 py-1.5 rounded-full bg-white/10 border border-champagne-300/30 text-xs text-champagne-200 cursor-pointer">下一张 ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       顶部统一配置区 (CONFIG) — 部署前可直接修改此处路径
+       ========================================================= */
+    const CONFIG = {
+      // 部署时请将陶喆《二十二》MP3 放在同目录 assets/22.mp3
+      bgmSrc: './assets/22.mp3',
+      // 封面星星人透明 PNG
+      twinkleImg: './images/twinkle-hero.png',
+      // 6 张真实桂林照片（对应 ./images/guilin-1.jpg ~ guilin-6.jpg）
+      guilinPhotos: [
+        {
+          src: './images/guilin-5.jpg',
+          caption: '漓江竹影晴空下，快乐出发的第一帧',
+          date: '2026.04 · LI RIVER'
+        },
+        {
+          src: './images/guilin-2.jpg',
+          caption: '游船甲板可乐干杯 · 2026 限定记忆',
+          date: '2026.04 · CRUISE CHEERS'
+        },
+        {
+          src: './images/guilin-3.jpg',
+          caption: '桂林山水甲天下，阳光刺眼也要笑着合影',
+          date: '2026.04 · GUILIN KARST'
+        },
+        {
+          src: './images/guilin-6.jpg',
+          caption: '山顶大雾白茫茫？全员倒赞才是最搞笑的名场面',
+          date: '2026.04 · FOGGY PEAK'
+        },
+        {
+          src: './images/guilin-1.jpg',
+          caption: '阳朔街头的微风、电驴与满格好心情',
+          date: '2026.04 · YANGSHUO'
+        },
+        {
+          src: './images/guilin-4.jpg',
+          caption: '青山碧水作背景，把最好的春光定格在这里',
+          date: '2026.04 · SPRING MEMORIES'
+        }
+      ]
+    };
+
+    /* =========================================================
+       1. 全屏星夜 Canvas：多层视差星空 + 随机流星 + 星尘拖尾
+       ========================================================= */
+    const cosmosCanvas = document.getElementById('cosmosCanvas');
+    const cCtx = cosmosCanvas.getContext('2d');
+    let cw = 0, ch = 0;
+    let bgStars = [];
+    let shootingStars = [];
+    let stardust = [];
+    let scrollYVal = 0;
+
+    function resizeCosmos() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = cosmosCanvas.width = window.innerWidth * dpr;
+      ch = cosmosCanvas.height = window.innerHeight * dpr;
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      bgStars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.4 + 0.35,
+        depth: Math.random() * 0.35 + 0.08,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.01 + Math.random() * 0.022,
+        gold: Math.random() > 0.65
+      }));
+    }
+
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * window.innerWidth * 0.9 + window.innerWidth * 0.1,
+        y: Math.random() * window.innerHeight * 0.35,
+        vx: -(6 + Math.random() * 5),
+        vy: 3.5 + Math.random() * 3,
+        len: 70 + Math.random() * 60,
+        alpha: 1
+      });
+    }
+
+    function addStardust(x, y, count = 2) {
+      for (let i = 0; i < count; i++) {
+        stardust.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: (Math.random() - 0.5) * 1.4 - 0.3,
+          r: Math.random() * 2 + 0.8,
+          alpha: 0.95,
+          decay: 0.024 + Math.random() * 0.02,
+          color: Math.random() > 0.4 ? '#F6D28B' : '#E8A87C'
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => addStardust(e.clientX, e.clientY, 1), { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) addStardust(e.touches[0].clientX, e.touches[0].clientY, 2);
+    }, { passive: true });
+
+    function animateCosmos() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      cCtx.clearRect(0, 0, w, h);
+
+      // 绘制多层视差闪烁星点
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const alpha = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(s.phase));
+        let py = (s.y - scrollYVal * s.depth) % h;
+        if (py < 0) py += h;
+
+        cCtx.beginPath();
+        cCtx.arc(s.x, py, s.r, 0, Math.PI * 2);
+        cCtx.fillStyle = s.gold
+          ? `rgba(246, 210, 139, ${alpha.toFixed(2)})`
+          : `rgba(235, 242, 255, ${(alpha * 0.85).toFixed(2)})`;
+        cCtx.fill();
+      }
+
+      // 偶发流星
+      if (Math.random() < 0.006 && shootingStars.length < 2) {
+        spawnShootingStar();
+      }
+      shootingStars = shootingStars.filter(st => st.alpha > 0.02);
+      for (const st of shootingStars) {
+        st.x += st.vx;
+        st.y += st.vy;
+        st.alpha -= 0.018;
+
+        const grad = cCtx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+        grad.addColorStop(0, `rgba(251, 232, 194, ${st.alpha})`);
+        grad.addColorStop(1, 'rgba(246, 210, 139, 0)');
+
+        cCtx.strokeStyle = grad;
+        cCtx.lineWidth = 1.6;
+        cCtx.beginPath();
+        cCtx.moveTo(st.x, st.y);
+        cCtx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+        cCtx.stroke();
+      }
+
+      // 交互星尘粒子拖尾
+      stardust = stardust.filter(p => p.alpha > 0.03);
+      for (const p of stardust) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.fillStyle = p.color;
+        cCtx.beginPath();
+        cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+      cCtx.globalAlpha = 1;
+
+      requestAnimationFrame(animateCosmos);
+    }
+
+    /* =========================================================
+       2. 顶部进度条 & 滚动渐入 & 数据滚动递增
+       ========================================================= */
+    // 章末提供可点的翻页入口。保留浏览器原生滚动，不拦截相册或微信手势。
+    const chapters = [...document.querySelectorAll('main > section')];
+    const chapterNames = ['封面', '这一年', '去桂林', '一起吃饭', '万圣节', '看电影', '拆信'];
+    chapters.slice(1).forEach((section, i) => {
+      const current = i + 1;
+      const next = (current + 1) % chapters.length;
+      const nav = document.createElement('nav');
+      nav.className = 'chapter-turn';
+      nav.setAttribute('aria-label', `第 ${current + 1} 页翻页`);
+      nav.innerHTML = `
+        <button type="button" aria-label="上一页，${chapterNames[i]}">↑ 上一页</button>
+        <span>0${current + 1}　✦　0${chapters.length}</span>
+        <button type="button" aria-label="${next ? '下一页' : '返回'}，${chapterNames[next]}">${next ? chapterNames[next] + ' ↓' : '回封面 ↑'}</button>`;
+      const [back, forward] = nav.querySelectorAll('button');
+      back.onclick = () => chapters[i].scrollIntoView({block:'start'});
+      forward.onclick = () => chapters[next].scrollIntoView({block:'start'});
+      section.appendChild(nav);
+    });
+
+    const progressBar = document.getElementById('progressBar');
+    function updateProgress() {
+      scrollYVal = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (scrollYVal / docH) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(document.body);
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    let statsDone = false;
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !statsDone) {
+          statsDone = true;
+          document.querySelectorAll('.counter').forEach(el => {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            const start = performance.now();
+            const dur = 950;
+            function tick(now) {
+              const t = Math.min((now - start) / dur, 1);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = Math.round(eased * target) + (t === 1 ? suffix : '');
+              if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+    const statsGrid = document.getElementById('statsGrid');
+    if (statsGrid) statsObserver.observe(statsGrid);
+
+    /* =========================================================
+       3. 星星人轻触弹跳 + 星芒迸发
+       ========================================================= */
+    function triggerTwinkleBounce(el, evt) {
+      el.classList.remove('bounce-now');
+      void el.offsetWidth;
+      el.classList.add('bounce-now');
+      if (evt) {
+        for (let i = 0; i < 16; i++) {
+          addStardust(evt.clientX + (Math.random() - 0.5) * 40, evt.clientY + (Math.random() - 0.5) * 40, 1);
+        }
+      }
+    }
+
+    function applyTwinkleImage(url) {
+      if (!url) return;
+      const slot = document.getElementById('heroTwinkleSlot');
+      const img = slot.querySelector('img');
+      if (img && img.getAttribute('src') === url) return;
+      slot.innerHTML = `<img src="${url}" alt="Twinkle Twinkle 星星人" class="w-48 h-48 object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.62)] select-none pointer-events-none" />`;
+    }
+    if (CONFIG.twinkleImg) applyTwinkleImage(CONFIG.twinkleImg);
+
+    /* =========================================================
+       4. 陶喆《二十二》纯黑胶唱片播放器 + 频谱光环 + 温柔 R&B 回退
+       ========================================================= */
+    const bgmAudio = document.getElementById('bgmAudio');
+    bgmAudio.src = CONFIG.bgmSrc;
+
+    const musicPlayBtn = document.getElementById('musicPlayBtn');
+    const vinylDisc = document.getElementById('vinylDisc');
+    const specCanvas = document.getElementById('spectrumCanvas');
+    const specCtx = specCanvas.getContext('2d');
+
+    let isMusicPlaying = false;
+    let usingFallbackSynth = false;
+    let audioCtx = null;
+    let analyser = null;
+    let mediaSourceConnected = false;
+    let fallbackTimer = null;
+    let chordIndex = 0;
+
+    // 温柔 R&B Rhodes 和弦回退（仅当本地 ./assets/22.mp3 缺失时启用）
+    const rnbChords = [
+      [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+      [164.81, 196.00, 246.94, 293.66],         // Em7
+      [146.83, 174.61, 220.00, 261.63, 329.63], // Dm9
+      [130.81, 164.81, 196.00, 246.94, 293.66]  // Cmaj9
+    ];
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playFallbackChord(freqs) {
+      if (!audioCtx || !isMusicPlaying || !usingFallbackSynth) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.045);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, now);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + idx * 0.045 + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 3.0);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.045);
+        osc.stop(now + idx * 0.045 + 3.2);
+      });
+    }
+
+    function startFallbackSynth() {
+      ensureAudioContext();
+      usingFallbackSynth = true;
+      isMusicPlaying = true;
+      vinylDisc.classList.remove('vinyl-paused');
+      vinylDisc.classList.add('vinyl-spin');
+      musicPlayBtn.classList.add('vinyl-playing');
+      clearInterval(fallbackTimer);
+      playFallbackChord(rnbChords[chordIndex % rnbChords.length]);
+      chordIndex++;
+      fallbackTimer = setInterval(() => {
+        playFallbackChord(rnbChords[chordIndex % rnbChords.length]);
+        chordIndex++;
+      }, 3100);
+    }
+
+    async function startMusic() {
+      clearInterval(fallbackTimer);
+      try {
+        // 本地双击打开 (file://) 时，浏览器 CORS 安全策略会导致 createMediaElementSource 静音输出 0；
+        // 因此仅在 http/https 部署环境下连接 Web Audio 频谱节点，本地 file:// 直接使用原生 Audio 播放以确保有声音。
+        if (window.location.protocol !== 'file:') {
+          ensureAudioContext();
+          if (!mediaSourceConnected) {
+            const srcNode = audioCtx.createMediaElementSource(bgmAudio);
+            srcNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            mediaSourceConnected = true;
+          }
+        }
+        await bgmAudio.play();
+        usingFallbackSynth = false;
+        isMusicPlaying = true;
+        vinylDisc.classList.remove('vinyl-paused');
+        vinylDisc.classList.add('vinyl-spin');
+        musicPlayBtn.classList.add('vinyl-playing');
+      } catch (err) {
+        startFallbackSynth();
+      }
+    }
+
+    function pauseMusic() {
+      isMusicPlaying = false;
+      bgmAudio.pause();
+      clearInterval(fallbackTimer);
+      vinylDisc.classList.remove('vinyl-spin');
+      vinylDisc.classList.add('vinyl-paused');
+      musicPlayBtn.classList.remove('vinyl-playing');
+    }
+
+    musicPlayBtn.addEventListener('click', () => {
+      isMusicPlaying ? pauseMusic() : startMusic();
+    });
+
+    // 微信内置浏览器音频就绪兼容（打开或首次点击时更顺滑播放《二十二》）
+    document.addEventListener('WeixinJSBridgeReady', () => {
+      if (bgmAudio.paused && !bgmAudio.readyState) bgmAudio.load();
+    }, false);
+
+    // 实时绘制黑胶外圈频谱光环
+    function drawSpectrumRing() {
+      specCtx.clearRect(0, 0, 64, 64);
+      if (isMusicPlaying) {
+        const bars = 24;
+        let data = null;
+        if (analyser && mediaSourceConnected && !usingFallbackSynth) {
+          data = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(data);
+          if (!data.some(v => v > 0)) data = null;
+        }
+        const t = performance.now() * 0.005;
+        for (let i = 0; i < bars; i++) {
+          const angle = (i / bars) * Math.PI * 2;
+          const val = data ? data[i % data.length] / 255 : (0.28 + 0.4 * Math.abs(Math.sin(t + i * 0.55)));
+          const r1 = 23.5;
+          const r2 = r1 + 2.2 + val * 5.2;
+          specCtx.strokeStyle = `rgba(246, 210, 139, ${(0.35 + val * 0.65).toFixed(2)})`;
+          specCtx.lineWidth = 1.5;
+          specCtx.lineCap = 'round';
+          specCtx.beginPath();
+          specCtx.moveTo(32 + Math.cos(angle) * r1, 32 + Math.sin(angle) * r1);
+          specCtx.lineTo(32 + Math.cos(angle) * r2, 32 + Math.sin(angle) * r2);
+          specCtx.stroke();
+        }
+      }
+      requestAnimationFrame(drawSpectrumRing);
+    }
+
+    // 封面 CTA：迸发星尘 + 播放《二十二》 + 平滑滚动
+    document.getElementById('startPortalBtn').addEventListener('click', (e) => {
+      for (let i = 0; i < 24; i++) {
+        addStardust(e.clientX + (Math.random() - 0.5) * 90, e.clientY + (Math.random() - 0.5) * 40, 1);
+      }
+      if (!isMusicPlaying) startMusic();
+      document.getElementById('act-2').scrollIntoView();
+    });
+
+    /* =========================================================
+       5. 桂林 3D 拍立得叠卡 + 胶片缩略图 + 全屏灯箱
+       ========================================================= */
+    let currentPhotoIdx = 0;
+    const deckEl = document.getElementById('polaroidDeck');
+    const filmstripEl = document.getElementById('filmstrip');
+    const deckCounterEl = document.getElementById('deckCounter');
+
+    function renderPolaroidDeck() {
+      const photos = CONFIG.guilinPhotos;
+      deckEl.innerHTML = '';
+      filmstripEl.innerHTML = '';
+      deckCounterEl.textContent = `0${currentPhotoIdx + 1} / 0${photos.length}`;
+
+      // 渲染 3D 叠卡（最多展示顶部 3 张营造纵深）
+      for (let offset = 2; offset >= 0; offset--) {
+        const idx = (currentPhotoIdx + offset) % photos.length;
+        const item = photos[idx];
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        const rotateDeg = offset === 0 ? 0 : (offset === 1 ? 3.5 : -3);
+        const scaleVal = 1 - offset * 0.055;
+        const ty = offset * 12;
+        card.style.transform = `translateY(${ty}px) scale(${scaleVal}) rotate(${rotateDeg}deg)`;
+        card.style.zIndex = 10 - offset;
+        card.style.opacity = offset === 0 ? '1' : (offset === 1 ? '0.82' : '0.55');
+
+        card.innerHTML = `
+          <div class="w-full h-[240px] rounded-lg overflow-hidden bg-cosmic-900 relative group">
+            <img src="${item.src}" alt="${item.caption}" draggable="false" class="w-full h-full object-cover"
+                 onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center p-4 text-center bg-cosmic-800 text-champagne-200\\'><span class=\\'text-2xl mb-2\\'>🎞️</span><p class=\\'font-serif text-xs\\'>${item.caption}</p></div>'" />
+            ${offset === 0 ? '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-cosmic-950/65 backdrop-blur-sm text-[10px] text-champagne-200">点击放大</span>' : ''}
+          </div>
+          <div class="mt-3 px-1">
+            <p class="font-serif text-[13px] text-cosmic-950 leading-snug line-clamp-2">${item.caption}</p>
+            <p class="font-display text-[10px] text-cosmic-800/55 tracking-widest mt-1.5">${item.date}</p>
+          </div>
+        `;
+
+        if (offset === 0) {
+          // 支持滑动切牌 & 点击放大
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', '放大照片：' + item.caption);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+          let startX = null;
+          let moved = false;
+          card.addEventListener('pointerdown', (e) => {
+            if (!e.isPrimary || e.button !== 0) return;
+            card.setPointerCapture(e.pointerId);
+            startX = e.clientX;
+            moved = false;
+          });
+          card.addEventListener('lostpointercapture', () => { startX = null; });
+          card.addEventListener('pointermove', (e) => {
+            if (startX === null || !e.isPrimary) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 12) moved = true;
+          });
+          card.addEventListener('pointerup', (e) => {
+            if (startX === null || !e.isPrimary) return;
+            const dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 45) {
+              card.classList.add('fly-out');
+              setTimeout(() => {
+                if (!card.isConnected) return;
+                dx < 0 ? nextPolaroid() : prevPolaroid();
+              }, 260);
+            } else if (!moved) {
+              openLightbox(idx);
+            }
+          });
+        }
+        deckEl.appendChild(card);
+      }
+
+      // 渲染底部胶片缩略图条
+      photos.forEach((item, idx) => {
+        const thumb = document.createElement('button');
+        thumb.className = `shrink-0 w-12 h-10 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${idx === currentPhotoIdx ? 'border-champagne-300 scale-105 shadow-[0_0_12px_rgba(246,210,139,0.6)]' : 'border-white/15 opacity-55 hover:opacity-90'}`;
+        thumb.innerHTML = `<img src="${item.src}" alt="缩略图${idx + 1}" class="w-full h-full object-cover" />`;
+        thumb.onclick = () => {
+          currentPhotoIdx = idx;
+          renderPolaroidDeck();
+        };
+        filmstripEl.appendChild(thumb);
+      });
+      const active = filmstripEl.children[currentPhotoIdx];
+      active.setAttribute('aria-current', 'true');
+      filmstripEl.scrollLeft = active.offsetLeft - (filmstripEl.clientWidth - active.offsetWidth) / 2;
+    }
+
+    function nextPolaroid() {
+      currentPhotoIdx = (currentPhotoIdx + 1) % CONFIG.guilinPhotos.length;
+      renderPolaroidDeck();
+    }
+    function prevPolaroid() {
+      currentPhotoIdx = (currentPhotoIdx - 1 + CONFIG.guilinPhotos.length) % CONFIG.guilinPhotos.length;
+      renderPolaroidDeck();
+    }
+
+    // 全屏灯箱
+    const modal = document.getElementById('lightboxModal');
+    const modalBackground = document.querySelectorAll('main, #musicControls');
+    modal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+    let lightboxIdx = 0;
+    function openLightbox(idx) {
+      lightboxIdx = idx;
+      updateLightbox();
+      modal.classList.remove('hidden');
+      modalBackground.forEach(el => el.inert = true);
+      modal.querySelector('button').focus({preventScroll: true});
+      document.body.style.overflow = 'hidden';
+    }
+    function updateLightbox() {
+      const item = CONFIG.guilinPhotos[lightboxIdx];
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxIndex').textContent = `0${lightboxIdx + 1} / 0${CONFIG.guilinPhotos.length}`;
+    }
+    function stepLightbox(dir) {
+      lightboxIdx = (lightboxIdx + dir + CONFIG.guilinPhotos.length) % CONFIG.guilinPhotos.length;
+      updateLightbox();
+    }
+    function closeLightbox() {
+      modal.classList.add('hidden');
+      modalBackground.forEach(el => el.inert = false);
+      if (lightboxIdx !== currentPhotoIdx) {
+        currentPhotoIdx = lightboxIdx;
+        renderPolaroidDeck();
+      }
+      deckEl.lastElementChild.focus({preventScroll: true});
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================
+       6. 第 6 幕：3D 全息电影票根互动反光
+       ========================================================= */
+    const holoTicket = document.getElementById('holoTicket');
+    const holoSheen = document.getElementById('holoSheen');
+    if (holoTicket) {
+      const handleTilt = (clientX, clientY) => {
+        const rect = holoTicket.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width - 0.5;
+        const y = (clientY - rect.top) / rect.height - 0.5;
+        holoTicket.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
+        holoSheen.style.transform = `translate(${x * 45}%, ${y * 35}%)`;
+      };
+      holoTicket.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
+      holoTicket.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      const resetTilt = () => {
+        holoTicket.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        holoSheen.style.transform = 'translate(0, 0)';
+      };
+      for (const event of ['mouseleave', 'touchend', 'touchcancel']) {
+        holoTicket.addEventListener(event, resetTilt);
+      }
+    }
+
+    /* =========================================================
+       7. 第 7 幕：拆开 3D 火漆印信封
+       ========================================================= */
+    let envelopeOpened = false;
+    function openEnvelope() {
+      const letter = document.getElementById('letterDrawer');
+      const readLetter = () => {
+        letter.focus({ preventScroll: true });
+        letter.scrollIntoView({ block: 'start' });
+      };
+      if (envelopeOpened) return readLetter();
+      document.getElementById('envelopeBox').setAttribute('aria-expanded', 'true');
+      envelopeOpened = true;
+      document.documentElement.classList.add('letter-open');
+      const controls = document.getElementById('musicControls');
+      new IntersectionObserver(([entry]) => {
+        controls.classList.toggle('reading', entry.isIntersecting);
+      }).observe(letter);
+      document.getElementById('envelopeBox').classList.add('envelope-opened');
+      document.getElementById('envelopeHint').textContent = '信件已拆封 · 愿你 2027 岁岁常欢愉';
+      setTimeout(() => {
+        letter.classList.add('open');
+        requestAnimationFrame(readLetter);
+      }, 320);
+    }
+
+    /* =========================================================
+       8. POP MART 2027 星星人盲盒抽卡（含隐藏款 SSR）
+       ========================================================= */
+    const blindBoxPool = [
+      {
+        rarity: '常规款 · REGULAR',
+        isSSR: false,
+        title: '肥肥虾庄三刷直通券',
+        desc: '2027 小龙虾季一到即刻生效，随时约起，继续捍卫我们的年度复购冠军！'
+      },
+      {
+        rarity: '常规款 · REGULAR',
+        isSSR: false,
+        title: '2027 下一次远行出发券',
+        desc: '兑换一场说走就走的新旅程，并诚挚祈祷下次爬山山顶千万别再起大雾哈哈。'
+      },
+      {
+        rarity: '常规款 · REGULAR',
+        isSSR: false,
+        title: '随时召唤干饭 / 通宵卡',
+        desc: '无论凌晨海底捞还是烧烤续命局，凭此卡铁杆饭友随叫随到，快乐不打烊。'
+      },
+      {
+        rarity: '常规款 · REGULAR',
+        isSSR: false,
+        title: '陶喆专场 KTV 麦霸券',
+        desc: '《二十二》《天天》《找自己》连唱不停，2027 也要一起在歌声里做最自在的大人。'
+      },
+      {
+        rarity: '隐藏款 · SECRET SSR ✦',
+        isSSR: true,
+        title: '永远偏爱的最佳损友认证',
+        desc: '恭喜抽中 2027 星星人终极隐藏款！新的一年愿你万事胜意、闪闪发光，而我会一直站在你这边。'
+      }
+    ];
+
+    let boxDrawIdx = -1;
+    function drawBlindBox() {
+      const btn = document.getElementById('blindBoxBtn');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.classList.remove('shaking');
+      void btn.offsetWidth;
+      btn.classList.add('shaking');
+
+      setTimeout(() => {
+        btn.disabled = false;
+        boxDrawIdx = (boxDrawIdx + 1) % blindBoxPool.length;
+        const card = blindBoxPool[boxDrawIdx];
+        const resEl = document.getElementById('blindBoxResult');
+        const badgeEl = document.getElementById('boxRarityBadge');
+
+        resEl.classList.remove('hidden', 'ssr-card', 'bg-cosmic-900/80', 'border', 'border-champagne-300/35');
+        if (card.isSSR) {
+          resEl.classList.add('ssr-card');
+          badgeEl.className = 'text-[10px] font-display font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-champagne-400 to-roseamber text-cosmic-950 tracking-widest';
+          launchGrandFireworks();
+        } else {
+          resEl.classList.add('bg-cosmic-900/80', 'border', 'border-champagne-300/35');
+          badgeEl.className = 'text-[10px] font-display font-bold px-2.5 py-0.5 rounded-full bg-champagne-300/15 text-champagne-300 tracking-widest';
+        }
+
+        badgeEl.textContent = card.rarity;
+        document.getElementById('boxSerial').textContent = `NO. 0${boxDrawIdx + 1} / 0${blindBoxPool.length}`;
+        document.getElementById('boxTitle').textContent = card.title;
+        document.getElementById('boxDesc').textContent = card.desc;
+        resEl.scrollIntoView({block: 'nearest'});
+      }, 480);
+    }
+
+    /* =========================================================
+       9. 多层绚丽星光烟花 Canvas
+       ========================================================= */
+    const fwCanvas = document.getElementById('fireworksCanvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let fwParticles = [];
+    let fwActive = false;
+
+    function resizeFw() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+
+    function launchFireworkAt(cx, cy) {
+      const palettes = [
+        ['#FBE8C2', '#F6D28B', '#E8B86D'],
+        ['#A8E0FF', '#7CC6FE', '#F6D28B'],
+        ['#F7B2C4', '#E8A87C', '#FBE8C2']
+      ];
+      const colors = palettes[Math.floor(Math.random() * palettes.length)];
+      const count = 48;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const speed = 1.6 + Math.random() * 4.2;
+        fwParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          size: 1.6 + Math.random() * 2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (!fwActive) {
+        fwActive = true;
+        animateFireworks();
+      }
+    }
+
+    function launchGrandFireworks() {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          launchFireworkAt(
+            window.innerWidth * (0.2 + Math.random() * 0.6),
+            window.innerHeight * (0.18 + Math.random() * 0.35)
+          );
+        }, i * 240);
+      }
+    }
+
+    function animateFireworks() {
+      fwCtx.globalCompositeOperation = 'destination-out';
+      fwCtx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+      fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+      fwCtx.globalCompositeOperation = 'lighter';
+
+      fwParticles = fwParticles.filter(p => p.alpha > 0.02);
+      for (const p of fwParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.045;
+        p.alpha -= p.decay;
+
+        fwCtx.globalAlpha = Math.max(0, p.alpha);
+        fwCtx.fillStyle = p.color;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+
+      if (fwParticles.length > 0) {
+        requestAnimationFrame(animateFireworks);
+      } else {
+        fwActive = false;
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      }
+    }
+
+    /* =========================================================
+       初始化入口
+       ========================================================= */
+    function init() {
+      resizeCosmos();
+      resizeFw();
+      window.addEventListener('resize', () => {
+        resizeCosmos();
+        resizeFw();
+      });
+      animateCosmos();
+      drawSpectrumRing();
+      renderPolaroidDeck();
+    }
+    init();
+  </script>
+</body>
 </html>

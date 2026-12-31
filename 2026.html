@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2026 · 我们的星光观测报告</title>
   <meta name="description" content="把 2026 的每一次碰杯、远行与大笑连成星轨 · 2027 跨年限定典藏版" />
   <meta name="theme-color" content="#050814" />
@@ -64,9 +64,8 @@
       margin: 0;
     }
 
-    /* 移动端优先，桌面端居中 440px 电影感画册容器 */
+    /* 画册底色与边框，宽屏布局见 responsive.css */
     .editorial-shell {
-      max-width: 440px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
@@ -341,19 +340,68 @@
       opacity: 0;
       pointer-events: none;
     }
+    #act-7 {
+      max-width: 43rem;
+      padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+      margin-inline: auto;
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    #act-7 :is(h2, h3, button, #finaleSky p) { text-wrap: balance; }
+    #act-7 .glass-card, #finaleSky {
+      max-width: 32rem;
+      margin-inline: auto;
+      padding: clamp(1rem, 5vw, 2rem);
+    }
+    #blindBoxResult > div { flex-wrap: wrap; gap: .5rem; }
+    #envelopeBox { display: block; width: 100%; }
+    #envelopeHint { padding-inline: .75rem; }
     .letter-drawer {
-      max-height: 0;
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
       opacity: 0;
-      overflow: hidden;
-      transform: translateY(20px);
-      transition: max-height 1.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 1s ease 0.25s,
-                  transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      scroll-margin-top: calc(5rem + env(safe-area-inset-top));
+      transition: grid-template-rows .75s ease, opacity .5s ease;
     }
     .letter-drawer.open {
-      max-height: 3200px;
+      grid-template-rows: 1fr;
+      visibility: visible;
       opacity: 1;
-      transform: translateY(0);
+    }
+    .letter-inner { min-height: 0; overflow: hidden; }
+    #letterDrawer article {
+      --line: 2em;
+      font-size: clamp(1rem, 2.3vw, 1.125rem);
+      line-height: var(--line);
+      padding: 2em clamp(1rem, 5vw, 3.5rem);
+      background-image: linear-gradient(transparent calc(100% - 1px), rgba(180,130,65,.14) 100%);
+      background-size: 100% var(--line);
+      background-origin: content-box;
+      overflow-wrap: anywhere;
+    }
+    #letterDrawer:focus { outline: none; }
+    #letterDrawer p + p { margin-top: 2em; }
+    #lightboxModal {
+      z-index: 80;
+      background: rgba(5,8,20,.95);
+      padding: calc(3.5rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-left), env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom));
+      overflow: auto;
+    }
+    #lightboxModal > button {
+      top: calc(.5rem + env(safe-area-inset-top));
+      right: calc(.75rem + env(safe-area-inset-right));
+    }
+    #lightboxModal > div { max-width: 60rem; height: 100%; }
+    #lightboxImg { flex: 1; min-height: 0; max-height: none; width: auto; max-width: 100%; object-fit: contain; border: 0; }
+    #lightboxModal button { min-height: 44px; }
+    #lightboxModal > div > div { gap: clamp(.5rem, 4vw, 1.5rem); }
+    @media (max-height: 480px) {
+      #lightboxModal { padding-top: max(.5rem, env(safe-area-inset-top)); padding-inline: max(3.5rem, env(safe-area-inset-left), env(safe-area-inset-right)); padding-bottom: max(.25rem, env(safe-area-inset-bottom)); }
+      #lightboxModal > div > :is(p,div) { margin-top: .25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
     }
 
     /* 2027 星星人盲盒摇晃动画 */
@@ -373,6 +421,7 @@
       box-shadow: 0 0 36px rgba(246, 210, 139, 0.35), inset 0 0 20px rgba(246, 210, 139, 0.12);
     }
   </style>
+  <link rel="stylesheet" href="./assets/responsive.css?v=1227b" />
 </head>
 <body class="antialiased selection:bg-champagne-300/30 selection:text-champagne-200">
 
@@ -385,7 +434,7 @@
   <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full z-40 pointer-events-none"></canvas>
 
   <!-- 隐藏的真实 HTML5 循环音频元素：默认指向 ./assets/22.mp3 -->
-  <audio id="bgmAudio" loop preload="auto"></audio>
+  <audio id="bgmAudio" loop preload="metadata"></audio>
 
   <!-- 顶部极细星光阅读进度条 -->
   <div class="fixed top-0 left-0 right-0 h-[3px] bg-white/5 z-50">
@@ -395,7 +444,7 @@
   <!-- =========================================================
        顶部悬浮功能栏：右上纯旋转黑胶唱片（无文字）
        ========================================================= -->
-  <div class="fixed top-4 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-4 flex items-center justify-end z-50 pointer-events-none">
+  <div id="musicControls" class="fixed top-4 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-4 flex items-center justify-end z-50 pointer-events-none">
     <button id="musicPlayBtn" aria-label="播放或暂停《二十二》" title="播放 / 暂停《二十二》" class="pointer-events-auto relative w-12 h-12 flex items-center justify-center cursor-pointer group focus:outline-none">
       <canvas id="spectrumCanvas" width="64" height="64" class="absolute -inset-2 w-16 h-16 pointer-events-none"></canvas>
       <!-- 精致旋转黑胶唱片 -->
@@ -492,6 +541,7 @@
             <path d="M12 5v14M19 12l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
+        <p class="swipe-note">也可以上滑翻页</p>
       </div>
     </section>
 
@@ -1008,59 +1058,108 @@
 
       <!-- 3D 透视信封与星星人火漆印 -->
       <div class="reveal envelope-stage max-w-[350px] mx-auto mb-8">
-        <div id="envelopeBox" onclick="openEnvelope()" class="relative bg-gradient-to-b from-parchment-100 to-parchment-200 rounded-2xl shadow-[0_22px_55px_rgba(0,0,0,0.65)] overflow-hidden cursor-pointer border border-champagne-300/50 transition-transform active:scale-[0.98]">
+        <button id="envelopeBox" aria-controls="letterDrawer" aria-expanded="false" onclick="openEnvelope()" class="relative bg-gradient-to-b from-parchment-100 to-parchment-200 rounded-2xl shadow-[0_22px_55px_rgba(0,0,0,0.65)] overflow-hidden cursor-pointer border border-champagne-300/50 transition-transform active:scale-[0.98]">
           <!-- 信封翻盖 -->
-          <div class="envelope-flap relative h-28 bg-parchment-50 border-b border-champagne-400/30" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+          <span class="block envelope-flap relative h-28 bg-parchment-50 border-b border-champagne-400/30" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></span>
           <!-- 信封下体 -->
-          <div class="h-24 flex flex-col items-center justify-end pb-4">
-            <p id="envelopeHint" class="text-[11.5px] text-cosmic-800/80 font-serif tracking-[0.16em]">轻触星星人火漆印 · 拆开 2027 长信</p>
-          </div>
+          <span class="h-24 flex flex-col items-center justify-end pb-4">
+            <span id="envelopeHint" class="text-[11.5px] text-cosmic-800/80 font-serif tracking-[0.16em]">轻触星星人火漆印 · 拆开 2027 长信</span>
+          </span>
           <!-- 发光星星人火漆印 -->
-          <div class="wax-seal-btn absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-500 shadow-[0_6px_22px_rgba(200,150,75,0.65)] border-2 border-parchment-50/70 flex items-center justify-center">
+          <span class="wax-seal-btn absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-500 shadow-[0_6px_22px_rgba(200,150,75,0.65)] border-2 border-parchment-50/70 flex items-center justify-center">
             <svg viewBox="0 0 60 60" class="w-10 h-10 text-cosmic-950" fill="currentColor">
               <path d="M30 8 C32 8 35 18 38 20 C41 22 51 22 52 25 C53 28 45 34 44 37 C43 40 47 50 44 52 C41 54 33 48 30 48 C27 48 19 54 16 52 C13 50 17 40 16 37 C15 34 7 28 8 25 C9 22 19 22 22 20 C25 18 28 8 30 8 Z" />
               <circle cx="25" cy="31" r="2" fill="#FCF9F2" />
               <circle cx="35" cy="31" r="2" fill="#FCF9F2" />
               <path d="M27.5 35.5 Q30 38 32.5 35.5" fill="none" stroke="#FCF9F2" stroke-width="1.6" stroke-linecap="round" />
             </svg>
-          </div>
-        </div>
+          </span>
+        </button>
       </div>
 
       <!-- 展开的暖金羊皮纸长信 -->
-      <div id="letterDrawer" class="letter-drawer">
-        <article class="parchment-paper rounded-2xl p-6 sm:p-7 text-cosmic-900 shadow-[0_24px_60px_rgba(0,0,0,0.6)] border border-champagne-400/50 font-serif text-[14.5px] tracking-wide">
-          <p class="font-semibold text-base mb-4 text-cosmic-950">致我最好的朋友：</p>
-
-          <p class="mb-4">
-            新年快乐！趁着 2026 的最后一页即将翻过，想把这一年里我们一起攒下的光，都折进这份小小的星光报告里送给你。
-          </p>
-
-          <p class="mb-4">
-            翻看照片和日历的时候才突然意识到，原来今年我们一起吃过这么多顿热气腾腾的饭。从三月群光广场的滨寿司开始，到五月和十月念念不忘、二刷封神的肥肥虾庄，再到八月的吴记烧烤、十月隔三天就又默契约上的梦时代前夫的店——好像只要和你坐在一张桌子前，聊些有的没的日常，生活里所有的疲惫都会被烟火气悄悄接住。
-          </p>
-
-          <p class="mb-4">
-            四月的桂林五天大概是今年最松弛的时光。漓江游船甲板上碰杯的可乐、阳朔街头的微风，还有兴冲冲爬上山顶却撞见满屏白雾、全员对着镜头无奈比出倒赞的大笑——现在每次翻出那几张照片，都还是觉得，和同频的人在一起，连天气不作美都会变成最好笑的名场面。
-          </p>
-
-          <p class="mb-4">
-            还有十月底那个疯狂的万圣节。我们在江汉路的人海里撒欢，凌晨两点去海底捞吃滚烫的锅底续命，最后干脆在网鱼电竞通宵坐到了天亮。那是 2026 最放肆也最痛快的一晚。转眼到了十二月十九号，一起看完《复仇者联盟5》，再去九十九里棠吃一顿暖胃的饭，这一年就在这样踏实又温柔的重聚里，画上了很圆满的句号。
-          </p>
-
-          <p class="mb-4">
-            很谢谢你这一年里一直都在，谢谢你的真诚、爽快，还有每一次一拍即合的陪伴。
-          </p>
-
-          <p class="mb-6">
-            新的一年，祝喜欢星星人、也喜欢听陶喆的你，在 2027 年依然像一颗自带微光的小星星一样，闪闪发光、自在明亮；愿你的日子像《二十二》的旋律一样温暖耐听，所有期待都能如愿。而我们，还有数不清的下一顿饭、下一次远行，等着一起去解锁。
-          </p>
-
-          <div class="text-right pt-2">
-            <p class="font-semibold text-cosmic-950">你永远的铁杆饭友</p>
-            <p class="font-display text-xs text-cosmic-800/60 tracking-widest mt-1">2026 岁末 · 写于星夜</p>
-          </div>
-        </article>
+      <div id="letterDrawer" class="letter-drawer" tabindex="-1">
+        <div class="letter-inner">
+          <article class="parchment-paper rounded-2xl text-cosmic-900 border border-champagne-400/50 font-serif tracking-wide">
+            <p>Luyulll：</p>
+            <p>展信佳。</p>
+            <p>首先，很想跟你说一声抱歉。这是一封迟到了一整年的回信。</p>
+            <p>还记得去年这个时候，收到你的信，我的第一反应其实是大脑一片空白。印象里那天凌晨，我把那封信反反复复读了好多遍，读完了又忍不住划回去，看看前面已经看过的那些话。</p>
+            <p>怎么形容当时的心情呢？</p>
+            <p>大概是人生第一次收到如此厚重的一份礼物，超级无敌爆炸感动，也超级无敌爆炸庆幸。</p>
+            <p>原来在一些我自己都快要忘记的日子里，有一个人曾经这样认真地观察过我，记得我说过的话、做过的事，甚至记得一些连我自己都未曾留意过的小细节。更奇妙的是，透过你的文字，我好像认识了一个和自己印象里不太一样的赵宇恒。</p>
+            <p>一个在你眼里，原来有这么多值得被喜欢的地方的赵宇恒。</p>
+            <p>说实话，当时真的很想立刻回复你。可是对着聊天框想了很久，又觉得无论说些什么，寥寥几行的消息好像都不足以回应你那么长的一封信。一句谢谢显得太轻，一句感动又实在概括不了我当时的心情。</p>
+            <p>总想着等自己有时间了，等想好该怎么说了，一定要认认真真地给你写一封回信。</p>
+            <p>结果这一等，居然等到了又一年的年末。</p>
+            <p>好吧，只能在这里再次致歉了。不过，想想在一年之后的同一个时间，写一封跨时空的回信，好像也有一点浪漫吧～</p>
+            <p>其实，这一年里，我偶尔也会想起你在信里写的那些话。</p>
+            <p>说实话，也许是成长环境的缘故，我好像很早就习惯了给自己做的每一件事情寻找一个最优解。大到一些关于未来的选择，小到有时候说一句话、回一条消息，我都会下意识地想一想，这样做合不合适，有没有更好的方式，对方会怎么想，会不会给别人添麻烦。</p>
+            <p>久而久之，连我自己都习惯了这样的生活。</p>
+            <p>直到后来我发现，原来跟有些人待在一起的时候，可以不考虑太多。我很喜欢和你们在一起时那个说话不经过大脑的自己。喜欢脑子里突然冒出来一个莫名其妙的梗，不用考虑它到底好不好笑，就可以毫无顾忌地抛出来，我知道你总能稳稳地接住。我也喜欢我讲完一个冷笑话，你们一脸无语地吐槽。</p>
+            <p>有时候想想，我们在一起好像真的说了很多很多废话。可是我偏偏很喜欢说这些废话。</p>
+            <p>因为在很多场合里，我都习惯了先想一想，自己接下来要说的话有没有必要，有没有意义。而跟你们在一起的时候，好像仅仅是因为我想说，就可以说了。</p>
+            <p>这么想来，能够有几个可以放心说废话的人，实在是一件很幸福的事情。</p>
+            <p>还有一件事，后来我才慢慢明白。</p>
+            <p>以前我总觉得，朋友之间最舒服、最自然的相处方式，就是有想分享的事情时便去找对方，没有什么话题的时候就各自安好。哪怕很久没有联系，再见面的时候也依然可以像从前一样。</p>
+            <p>直到你在信里告诉我，其实你也是一个更愿意被动一点的人。</p>
+            <p>可是周潞玙，其实好多次，都是你更为主动。</p>
+            <p>如果那些时候，你也和我一样，觉得今天好像没什么特别值得分享的事情，算了吧；好像也没有什么合适的话题，还是下次再说吧。那我们之间，好像会少掉还挺有意思的事情？</p>
+            <p>甚至，我们还会不会成为今天这样好的朋友呢？</p>
+            <p>还好你没有。</p>
+            <p>以前我很少去想，一段让我觉得自然而然、舒服自在的友谊里，究竟有多少次，是有人先想到了我，然后决定来找我。</p>
+            <p>我也很少意识到，原来一个人主动找另一个人，有时候并不需要发生什么特别的事情。</p>
+            <p>可能只是今天突然想起你了，想知道你最近过得怎么样，想跟你说说话。</p>
+            <p>光是这样，就已经是一个很好的理由了。</p>
+            <p>所以以后，我也想多主动一点，虽然有点难。想到你的时候就来找你，有开心的事情就跟你说说，遇到烦心事的时候也试着跟你念叨念叨。</p>
+            <p>当然，也可能什么事情都没有，单纯地来骚扰一下你。</p>
+            <p>我还记得，你在信里说，如果当时在南京，我们俩一起去吃了那碗蟹黄面，你是不是就可以多了解我一点，我们是不是也可以多交一点心。</p>
+            <p>其实读到那里的时候，我心里有一种很难形容的感觉。</p>
+            <p>我没想到，在那次旅行结束了那么久之后，你还会惦记着一顿我们没能一起吃成的饭。更没想到，让你觉得遗憾的，是少了一次可以好好坐下来，多了解我一点的机会。</p>
+            <p>你看，你还在遗憾自己没能多了解我一点。</p>
+            <p>可我却因为读到了这几句话，多了解了你一点。</p>
+            <p>原来你会在意这些啊。</p>
+            <p>原来在那些大家一起嘻嘻哈哈、打打闹闹的日子之外，你也曾经想过，想找一个只有我们两个人的机会，听我讲讲那些平时不太会说出口的事情。</p>
+            <p>光是知道这一点，就已经很让我开心了。</p>
+            <p>而且，谁说交心就一定要在南京，一定要坐在一家蟹黄面馆里呢？</p>
+            <p>不过那碗面还是要吃的，这个不能算了。</p>
+            <p>你在信里说我细心，列举了好多好多让我自己看了都有些意外甚至从没注意到的小事。</p>
+            <p>可是我读着读着，满脑子想的是，怎么会有人把我随口说过的一句话、随手做过的一件事，记得这么清楚，记了这么久啊。</p>
+            <p>你花了那么长的篇幅来告诉我，我是一个多么细心的人，却好像从头到尾都没有发现，那个把这些琐碎的小事一件一件记下来，又在年末认真地写成一封信的人，才是真的细心得不得了。</p>
+            <p>周潞玙同学，在这一点上，你胜过我百倍千倍。</p>
+            <p>其实我一直觉得，你身上有一种很难得的能力。</p>
+            <p>你好像总能让身边的人感受到，自己是被你放在心上的。</p>
+            <p>很多时候，你可能并没有刻意去做些什么。只是在某个很普通的日子里，突然想起一件关于朋友的小事，记得对方曾经说过的一句话，或者主动来找一个同样不太会主动的人说说话。</p>
+            <p>可对于被你惦记着的那个人来说，这些事情真的会让人开心很久很久。</p>
+            <p>比如我。</p>
+            <p>都过去一整年了，我现在重新读起来，还是会觉得，哇，怎么这么幸运啊我。（暗爽中）</p>
+            <p>你说了那么多我的好，好到有时候我甚至有一点不好意思，心想，我真的有你说的那么好吗？</p>
+            <p>后来我觉得，也许我确实有你说的那么好吧~~~</p>
+            <p>不过，我想，那个会毫无顾忌地说着废话、讲着冷笑话，偶尔也能细心一点、照顾一下身边人的小赵，大概也只有在遇见了很好很好的你，遇见了你们之后，才会如此自在地出现。</p>
+            <p>所以，你在信里那么认真地感谢我出现在你的生活里。</p>
+            <p>而我想了很久，最想对你说的，恰好也是这句话。</p>
+            <p>谢谢你啊，周潞玙。</p>
+            <p>谢谢你愿意在那么多人里，选择和我成为朋友，选择和我们一起度过那些现在回想起来依然觉得很开心的日子。</p>
+            <p>也谢谢那个明明自己更愿意被动一点，却还是一次又一次主动来找我们的你。</p>
+            <p>我不知道以后我们在不同的城市，会过上怎样的生活。也许大家会越来越忙，见一次面需要提前很久商量时间，曾经群里一句话能凑齐的人，后来要翻着各自的日历才能找到一个共同的周末。</p>
+            <p>但我希望，过了很久很久以后，我们之间依然可以说很多很多的废话。</p>
+            <p>你不用攒够一件多么有趣的事情才来找我，也不用担心一件烦心事已经讲过很多遍了，再讲一次会不会让我觉得厌烦。</p>
+            <p>我也会努力记得，不要每次都等到自己已经把所有事情处理好了，才轻描淡写地告诉你，前段时间发生了一点事情，不过现在已经没事了。</p>
+            <p>偶尔也可以在事情还没有好起来的时候，就来找你说说话。</p>
+            <p>我想，这大概也是我从你去年那封信里，慢慢学会的一件事情。</p>
+            <p>好啦，啰啰嗦嗦写到这里，最后还是要说一句：</p>
+            <p>新年快乐呀，周潞玙同学。</p>
+            <p>希望新的一年，你有好多好多开心的事情可以跟我讲。</p>
+            <p>不开心的也可以。</p>
+            <p>已经讲过一遍，过了几天想起来还是觉得很委屈，想再讲一遍的，也可以。</p>
+            <p>也希望新的一年，那个总是记得别人、惦记别人、给身边的人带来许多温暖和快乐的周潞玙同学，自己也能被人好好地惦记着，拥有许许多多属于自己的幸福。当然，这其中也一定有我的一份。</p>
+            <p>还有，下次再去南京的时候，我们俩去吃蟹黄面吧。</p>
+            <p>最后，还有一句话，是我在去年那个凌晨，读完你的信之后，就很想很想回复你的。</p>
+            <p>和你做朋友，我也很幸福！</p>
+            <p class="text-right">2026 年末</p>
+            <p class="text-right !mt-0">小赵</p>
+          </article>
+        </div>
       </div>
 
       <!-- =====================================================
@@ -1080,7 +1179,7 @@
         </button>
 
         <!-- 抽出的盲盒卡片展示区 -->
-        <div id="blindBoxResult" class="hidden mt-6 rounded-2xl p-5 text-left transition-all">
+        <div id="blindBoxResult" aria-live="polite" class="hidden mt-6 rounded-2xl p-5 text-left transition-all">
           <div class="flex items-center justify-between mb-2">
             <span id="boxRarityBadge" class="text-[10px] font-display font-bold px-2.5 py-0.5 rounded-full tracking-widest"></span>
             <span id="boxSerial" class="font-display text-[11px] text-parchment-200/60"></span>
@@ -1114,10 +1213,10 @@
   <!-- =========================================================
        全屏毛玻璃照片灯箱（Lightbox）
        ========================================================= -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-cosmic-950/92 backdrop-blur-xl flex flex-col items-center justify-center p-5" onclick="closeLightbox()">
+  <div id="lightboxModal" role="dialog" aria-label="桂林相册" aria-modal="true" class="fixed inset-0 z-50 hidden bg-cosmic-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-5" onclick="closeLightbox()">
     <button aria-label="关闭" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-parchment-50 flex items-center justify-center text-lg hover:bg-white/20 cursor-pointer">✕</button>
     <div class="relative max-w-[440px] w-full flex flex-col items-center" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="桂林回忆" class="w-full max-h-[68vh] object-contain rounded-2xl shadow-2xl border border-champagne-300/25" />
+      <img id="lightboxImg" alt="桂林回忆" class="w-full max-h-[68vh] object-contain rounded-2xl shadow-2xl border border-champagne-300/25" />
       <p id="lightboxCaption" class="font-serif text-sm text-parchment-50/95 text-center mt-4 leading-relaxed px-3"></p>
       <div class="flex items-center gap-6 mt-5">
         <button onclick="stepLightbox(-1)" class="px-4 py-1.5 rounded-full bg-white/10 border border-champagne-300/30 text-xs text-champagne-200 cursor-pointer">‹ 上一张</button>
@@ -1292,13 +1391,34 @@
     /* =========================================================
        2. 顶部进度条 & 滚动渐入 & 数据滚动递增
        ========================================================= */
+    // 章末提供可点的翻页入口。保留浏览器原生滚动，不拦截相册或微信手势。
+    const chapters = [...document.querySelectorAll('main > section')];
+    const chapterNames = ['封面', '这一年', '去桂林', '一起吃饭', '万圣节', '看电影', '拆信'];
+    chapters.slice(1).forEach((section, i) => {
+      const current = i + 1;
+      const next = (current + 1) % chapters.length;
+      const nav = document.createElement('nav');
+      nav.className = 'chapter-turn';
+      nav.setAttribute('aria-label', `第 ${current + 1} 页翻页`);
+      nav.innerHTML = `
+        <button type="button" aria-label="上一页，${chapterNames[i]}">↑ 上一页</button>
+        <span>0${current + 1}　✦　0${chapters.length}</span>
+        <button type="button" aria-label="${next ? '下一页' : '返回'}，${chapterNames[next]}">${next ? chapterNames[next] + ' ↓' : '回封面 ↑'}</button>`;
+      const [back, forward] = nav.querySelectorAll('button');
+      back.onclick = () => chapters[i].scrollIntoView({block:'start'});
+      forward.onclick = () => chapters[next].scrollIntoView({block:'start'});
+      section.appendChild(nav);
+    });
+
     const progressBar = document.getElementById('progressBar');
-    window.addEventListener('scroll', () => {
+    function updateProgress() {
       scrollYVal = window.scrollY;
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docH > 0 ? (scrollYVal / docH) * 100 : 0;
       progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(document.body);
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(e => {
@@ -1327,7 +1447,7 @@
           });
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.1 });
     const statsGrid = document.getElementById('statsGrid');
     if (statsGrid) statsObserver.observe(statsGrid);
 
@@ -1471,7 +1591,7 @@
 
     // 微信内置浏览器音频就绪兼容（打开或首次点击时更顺滑播放《二十二》）
     document.addEventListener('WeixinJSBridgeReady', () => {
-      bgmAudio.load();
+      if (bgmAudio.paused && !bgmAudio.readyState) bgmAudio.load();
     }, false);
 
     // 实时绘制黑胶外圈频谱光环
@@ -1509,7 +1629,7 @@
         addStardust(e.clientX + (Math.random() - 0.5) * 90, e.clientY + (Math.random() - 0.5) * 40, 1);
       }
       if (!isMusicPlaying) startMusic();
-      document.getElementById('act-2').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('act-2').scrollIntoView();
     });
 
     /* =========================================================
@@ -1541,7 +1661,7 @@
 
         card.innerHTML = `
           <div class="w-full h-[240px] rounded-lg overflow-hidden bg-cosmic-900 relative group">
-            <img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover"
+            <img src="${item.src}" alt="${item.caption}" draggable="false" class="w-full h-full object-cover"
                  onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center p-4 text-center bg-cosmic-800 text-champagne-200\\'><span class=\\'text-2xl mb-2\\'>🎞️</span><p class=\\'font-serif text-xs\\'>${item.caption}</p></div>'" />
             ${offset === 0 ? '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-cosmic-950/65 backdrop-blur-sm text-[10px] text-champagne-200">点击放大</span>' : ''}
           </div>
@@ -1553,24 +1673,37 @@
 
         if (offset === 0) {
           // 支持滑动切牌 & 点击放大
-          let startX = 0;
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', '放大照片：' + item.caption);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+          let startX = null;
           let moved = false;
           card.addEventListener('pointerdown', (e) => {
+            if (!e.isPrimary || e.button !== 0) return;
+            card.setPointerCapture(e.pointerId);
             startX = e.clientX;
             moved = false;
           });
+          card.addEventListener('lostpointercapture', () => { startX = null; });
           card.addEventListener('pointermove', (e) => {
-            if (!startX) return;
+            if (startX === null || !e.isPrimary) return;
             const dx = e.clientX - startX;
             if (Math.abs(dx) > 12) moved = true;
           });
           card.addEventListener('pointerup', (e) => {
-            if (!startX) return;
+            if (startX === null || !e.isPrimary) return;
             const dx = e.clientX - startX;
-            startX = 0;
+            startX = null;
             if (Math.abs(dx) > 45) {
               card.classList.add('fly-out');
               setTimeout(() => {
+                if (!card.isConnected) return;
                 dx < 0 ? nextPolaroid() : prevPolaroid();
               }, 260);
             } else if (!moved) {
@@ -1585,13 +1718,16 @@
       photos.forEach((item, idx) => {
         const thumb = document.createElement('button');
         thumb.className = `shrink-0 w-12 h-10 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${idx === currentPhotoIdx ? 'border-champagne-300 scale-105 shadow-[0_0_12px_rgba(246,210,139,0.6)]' : 'border-white/15 opacity-55 hover:opacity-90'}`;
-        thumb.innerHTML = `<img src="${item.src}" alt="缩略图${idx + 1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/96x80/111834/F6D28B?text=0${idx + 1}'" />`;
+        thumb.innerHTML = `<img src="${item.src}" alt="缩略图${idx + 1}" class="w-full h-full object-cover" />`;
         thumb.onclick = () => {
           currentPhotoIdx = idx;
           renderPolaroidDeck();
         };
         filmstripEl.appendChild(thumb);
       });
+      const active = filmstripEl.children[currentPhotoIdx];
+      active.setAttribute('aria-current', 'true');
+      filmstripEl.scrollLeft = active.offsetLeft - (filmstripEl.clientWidth - active.offsetWidth) / 2;
     }
 
     function nextPolaroid() {
@@ -1604,11 +1740,20 @@
     }
 
     // 全屏灯箱
+    const modal = document.getElementById('lightboxModal');
+    const modalBackground = document.querySelectorAll('main, #musicControls');
+    modal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
     let lightboxIdx = 0;
     function openLightbox(idx) {
       lightboxIdx = idx;
       updateLightbox();
-      document.getElementById('lightboxModal').classList.remove('hidden');
+      modal.classList.remove('hidden');
+      modalBackground.forEach(el => el.inert = true);
+      modal.querySelector('button').focus({preventScroll: true});
       document.body.style.overflow = 'hidden';
     }
     function updateLightbox() {
@@ -1622,7 +1767,13 @@
       updateLightbox();
     }
     function closeLightbox() {
-      document.getElementById('lightboxModal').classList.add('hidden');
+      modal.classList.add('hidden');
+      modalBackground.forEach(el => el.inert = false);
+      if (lightboxIdx !== currentPhotoIdx) {
+        currentPhotoIdx = lightboxIdx;
+        renderPolaroidDeck();
+      }
+      deckEl.lastElementChild.focus({preventScroll: true});
       document.body.style.overflow = '';
     }
 
@@ -1643,10 +1794,13 @@
       holoTicket.addEventListener('touchmove', (e) => {
         if (e.touches[0]) handleTilt(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
-      holoTicket.addEventListener('mouseleave', () => {
+      const resetTilt = () => {
         holoTicket.style.transform = 'rotateY(0deg) rotateX(0deg)';
         holoSheen.style.transform = 'translate(0, 0)';
-      });
+      };
+      for (const event of ['mouseleave', 'touchend', 'touchcancel']) {
+        holoTicket.addEventListener(event, resetTilt);
+      }
     }
 
     /* =========================================================
@@ -1654,12 +1808,24 @@
        ========================================================= */
     let envelopeOpened = false;
     function openEnvelope() {
-      if (envelopeOpened) return;
+      const letter = document.getElementById('letterDrawer');
+      const readLetter = () => {
+        letter.focus({ preventScroll: true });
+        letter.scrollIntoView({ block: 'start' });
+      };
+      if (envelopeOpened) return readLetter();
+      document.getElementById('envelopeBox').setAttribute('aria-expanded', 'true');
       envelopeOpened = true;
+      document.documentElement.classList.add('letter-open');
+      const controls = document.getElementById('musicControls');
+      new IntersectionObserver(([entry]) => {
+        controls.classList.toggle('reading', entry.isIntersecting);
+      }).observe(letter);
       document.getElementById('envelopeBox').classList.add('envelope-opened');
       document.getElementById('envelopeHint').textContent = '信件已拆封 · 愿你 2027 岁岁常欢愉';
       setTimeout(() => {
-        document.getElementById('letterDrawer').classList.add('open');
+        letter.classList.add('open');
+        requestAnimationFrame(readLetter);
       }, 320);
     }
 
@@ -1702,11 +1868,14 @@
     let boxDrawIdx = -1;
     function drawBlindBox() {
       const btn = document.getElementById('blindBoxBtn');
+      if (btn.disabled) return;
+      btn.disabled = true;
       btn.classList.remove('shaking');
       void btn.offsetWidth;
       btn.classList.add('shaking');
 
       setTimeout(() => {
+        btn.disabled = false;
         boxDrawIdx = (boxDrawIdx + 1) % blindBoxPool.length;
         const card = blindBoxPool[boxDrawIdx];
         const resEl = document.getElementById('blindBoxResult');
@@ -1726,6 +1895,7 @@
         document.getElementById('boxSerial').textContent = `NO. 0${boxDrawIdx + 1} / 0${blindBoxPool.length}`;
         document.getElementById('boxTitle').textContent = card.title;
         document.getElementById('boxDesc').textContent = card.desc;
+        resEl.scrollIntoView({block: 'nearest'});
       }, 480);
     }
 
@@ -1814,7 +1984,7 @@
     /* =========================================================
        初始化入口
        ========================================================= */
-    window.onload = function () {
+    function init() {
       resizeCosmos();
       resizeFw();
       window.addEventListener('resize', () => {
@@ -1824,7 +1994,8 @@
       animateCosmos();
       drawSpectrumRing();
       renderPolaroidDeck();
-    };
+    }
+    init();
   </script>
 </body>
 </html>
